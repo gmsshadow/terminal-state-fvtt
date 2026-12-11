@@ -1,6 +1,6 @@
 {
   "name": "terminal-state-fvtt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Terminal State (Year Zero Engine) game system for Foundry VTT",
   "private": true,
   "type": "module",
