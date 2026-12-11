@@ -1,0 +1,75 @@
+<section class="tab ts-tab {{tab.cssClass}}" data-group="primary" data-tab="kit">
+  {{> ts.weapons}}
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Augments"}}
+      <span class="hex-stat inline {{#if overAugmented}}warn{{/if}}" data-tooltip="{{localize 'TS.AugmentLimitHint'}}">{{augmentLoad}} / <span class="hex small">{{system.augmentLimit}}</span> {{localize "TS.AL"}}</span>
+      {{#if editable}}<a class="add" data-action="itemCreate" data-type="augment"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <ul class="rows">
+      {{#each augments as |a|}}
+      <li data-item-id="{{a.id}}" class="{{#if a.shutdown}}broken{{/if}}">
+        <a class="grow" data-action="itemUse">{{a.name}}</a>
+        <span class="tag">{{a.kind}}</span>{{#if a.spec}}<span class="tag">{{a.spec}}</span>{{/if}}{{#if a.location}}<span class="tag">{{a.location}}</span>{{/if}}
+        {{#if a.shutdown}}<span class="tag danger">{{localize "TS.Augment.Shutdown"}}</span>{{/if}}
+        <span class="effects">{{a.effects}}</span>
+        <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}
+    </ul>
+    <p class="hint">{{localize "TS.Datalink"}}: {{datalinkDie}}</p>
+  </section>
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Gear"}}
+      <span class="hex-stat inline {{#if overloaded}}warn{{/if}}" data-tooltip="{{localize 'TS.CarryHint'}}">{{carried}} / <span class="hex small">{{system.carryCapacity}}</span> {{localize "TS.CC"}}</span>
+      {{#if editable}}<a class="add" data-action="itemCreate" data-type="gear"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <ul class="rows">
+      {{#each gear as |g|}}
+      <li data-item-id="{{g.id}}" class="{{#if g.broken}}broken{{/if}}">
+        <a class="grow" data-action="itemUse">{{g.name}}{{#if (gt g.quantity 1)}} ×{{g.quantity}}{{/if}}</a>
+        {{#if g.spec}}<span class="tag">{{g.spec}}</span>{{/if}}
+        {{#if g.accuracy}}<a class="tag" data-action="itemReliability" data-tooltip="{{localize 'TS.Check.ReliabilityRoll'}}">{{g.accuracy}}</a>{{/if}}
+        <span class="effects">{{g.effects}}</span>
+        <span class="hint">{{g.weight}}</span>
+        <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}
+    </ul>
+  </section>
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Apps"}} {{#if editable}}<a class="add" data-action="itemCreate" data-type="app"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+    <table>
+      <thead><tr><th></th><th>{{localize "TS.App.BPL"}}</th><th>{{localize "TS.App.Type"}}</th><th>{{localize "TS.App.RNG"}}</th><th>{{localize "TS.App.RT"}}</th><th>{{localize "TS.App.LT"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each apps as |a|}}
+      <tr data-item-id="{{a.id}}">
+        <td class="name"><a data-action="itemUse"><i class="fa-solid fa-terminal"></i> {{a.name}}</a></td>
+        <td>{{a.bpl}}</td><td>{{a.type}}</td><td>{{a.range}}</td><td>{{a.rt}}</td><td>{{a.lt}}</td>
+        <td class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+      </tr>
+      {{else}}<tr><td colspan="7" class="empty">{{localize "TS.None"}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Injuries"}}
+      <a class="add" data-action="rollCrit" data-kind="physical"><i class="fa-solid fa-skull"></i> {{localize "TS.Crit.Roll"}}</a>
+      <a class="add" data-action="rollCrit" data-kind="mental"><i class="fa-solid fa-brain"></i> {{localize "TS.Crit.RollTrauma"}}</a>
+      {{#if editable}}<a class="add" data-action="itemCreate" data-type="injury"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <ul class="rows">
+      {{#each injuries as |i|}}
+      <li data-item-id="{{i.id}}" class="{{#if i.lethal}}lethal{{/if}}">
+        <a class="grow" data-action="itemUse">{{i.name}}</a>
+        {{#if i.lethal}}<span class="tag danger">{{localize "TS.Crit.Lethal"}}{{#if i.timeLimit}} · {{localize (concat "TS.Time." i.timeLimit)}}{{/if}}</span>{{/if}}
+        <span class="effects">{{i.effect}}</span>
+        <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}
+    </ul>
+  </section>
+</section>

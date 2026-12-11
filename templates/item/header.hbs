@@ -1,0 +1,8 @@
+<header class="ts-header item">
+  <img class="portrait" src="{{item.img}}" alt="{{item.name}}" data-edit="img" data-action="editImage" height="64" width="64">
+  <div class="ident">
+    <input class="name" type="text" name="name" value="{{item.name}}" {{disabled (not editable)}}>
+    <span class="tag">{{typeLabel}}</span>
+  </div>
+  {{#if item.actor}}<a class="use" data-action="use" data-tooltip="{{localize 'TS.Item.Use'}}"><i class="fa-solid fa-dice-d10"></i></a>{{/if}}
+</header>

@@ -1,0 +1,30 @@
+<div class="npc-body">
+  <header class="ts-header npc">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img" data-action="editImage" height="80" width="80">
+    <div class="ident">
+      <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+      <label class="handle">{{localize "TS.NPC.Role"}} <input type="text" name="system.role" value="{{system.role}}" {{disabled (not editable)}}></label>
+      <label class="checks"><input type="checkbox" name="system.minor" {{checked system.minor}} {{disabled (not editable)}}> {{localize "TS.NPC.Minor"}}</label>
+      {{#if system.broken}}<span class="tag danger">{{localize "TS.Broken"}}</span>{{/if}}
+    </div>
+    <div class="hex-stat">
+      {{#if editMode}}<select name="system.armor">{{{tsOptions dieOptions system.armor "value" "label"}}}</select>
+      {{else}}<a class="hex big" data-action="rollArmor" data-tooltip="{{localize 'TS.Armor.Roll'}}">{{armorDie}}</a>{{/if}}
+      <label>{{localize "TS.Armor.Label"}}</label>
+    </div>
+    {{#if editable}}<a class="edit-toggle {{#if editMode}}on{{/if}}" data-action="toggleEdit"><i class="fa-solid fa-pen-to-square"></i></a>{{/if}}
+  </header>
+  {{> ts.attributes}}
+  {{> ts.tracks}}
+  {{> ts.weapons}}
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Injuries"}} <a class="add" data-action="rollCrit" data-kind="physical"><i class="fa-solid fa-skull"></i> {{localize "TS.Crit.Roll"}}</a></h3>
+    <ul class="rows">{{#each injuries as |i|}}<li data-item-id="{{i.id}}"><a class="grow" data-action="itemUse">{{i.name}}</a><span class="effects">{{i.effect}}</span><span class="controls"><a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a></span></li>{{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}</ul>
+  </section>
+  <section class="ts-prose">
+    <h3>{{localize "TS.Description"}}</h3>
+    <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}}>{{{descriptionHTML}}}</prose-mirror>
+    <h3>{{localize "TS.Notes"}}</h3>
+    <prose-mirror name="system.notes" value="{{system.notes}}" {{#unless editable}}disabled{{/unless}}>{{{notesHTML}}}</prose-mirror>
+  </section>
+</div>

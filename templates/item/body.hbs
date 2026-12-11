@@ -1,0 +1,90 @@
+<section class="item-body">
+  <div class="grid2">
+  {{#if is_talent}}
+    <label>{{localize "TS.Talent.Kind"}} <select name="system.kind">{{{tsOptions talentKinds system.kind}}}</select></label>
+    <label>{{localize "TS.ConceptLabel"}} <input type="text" name="system.concept" value="{{system.concept}}"></label>
+    <label class="span2">{{localize "TS.Talent.Boost"}} <input type="text" name="system.boost" value="{{system.boost}}"></label>
+  {{/if}}
+  {{#if is_augment}}
+    <label>{{localize "TS.Augment.Kind"}} <select name="system.kind">{{{tsOptions augmentKinds system.kind}}}</select></label>
+    <label>{{localize "TS.Spec.Label"}} <select name="system.spec">{{{tsOptions specOptions system.spec}}}</select></label>
+    <label>{{localize "TS.Location.Label"}} <select name="system.location">{{{tsOptions locationOptions system.location}}}</select></label>
+    <label>{{localize "TS.Augment.Load"}} <input type="number" name="system.load" value="{{system.load}}" min="0"></label>
+    <label class="span2">{{localize "TS.Effects"}} <input type="text" name="system.effects" value="{{system.effects}}"></label>
+    <label class="checks"><input type="checkbox" name="system.shutdown" {{checked system.shutdown}}> {{localize "TS.Augment.Shutdown"}}</label>
+    {{#if system.datalinkDie}}<p class="hint">{{localize "TS.Datalink"}}: D{{system.datalinkDie}}</p>{{/if}}
+  {{/if}}
+  {{#if is_weapon}}
+    <label>{{localize "TS.Weapon.Category"}} <select name="system.category">{{{tsOptions categoryOptions system.category}}}</select></label>
+    <label>{{localize "TS.Weapon.Skill"}} <select name="system.skill">{{{tsOptions skillOptions system.skill}}}</select></label>
+    <label>{{localize "TS.Weapon.Type"}} <input type="text" name="system.type" value="{{system.type}}"></label>
+    <label>{{localize "TS.Spec.Label"}} <select name="system.spec">{{{tsOptions specOptions system.spec}}}</select></label>
+    <label>{{localize "TS.Weapon.Dmg"}} <input type="number" name="system.damage" value="{{system.damage}}" min="0"></label>
+    <label>{{localize "TS.Weapon.CT"}} <input type="number" name="system.critThreshold" value="{{system.critThreshold}}" min="0"></label>
+    <label>{{localize "TS.Weapon.AccRel"}} <select name="system.accuracy">{{{tsOptions dieOptions system.accuracy "value" "label"}}}</select></label>
+    <label>{{localize "TS.Weapon.AccRelMax"}} <select name="system.accuracyMax">{{{tsOptions dieOptions system.accuracyMax "value" "label"}}}</select></label>
+    {{#if (eq system.category "ranged")}}
+    <label>{{localize "TS.Weapon.Ammo"}} <select name="system.ammo">{{{tsOptions dieOptions system.ammo "value" "label"}}}</select></label>
+    <label>{{localize "TS.Weapon.Reloads"}} <span class="pair"><input class="short" type="number" name="system.reloads.value" value="{{system.reloads.value}}"> / <input class="short" type="number" name="system.reloads.max" value="{{system.reloads.max}}"></span></label>
+    <label class="span2">{{localize "TS.Weapon.Projectile"}} <input type="text" name="system.projectile" value="{{system.projectile}}"></label>
+    {{else}}
+    <label class="span2">{{localize "TS.Weapon.Features"}} <input type="text" name="system.features" value="{{system.features}}"></label>
+    {{/if}}
+    <label>{{localize "TS.Weapon.Range"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label>{{localize "TS.Size.Label"}} <select name="system.size">{{{tsOptions sizeOptions system.size}}}</select></label>
+    <label>{{localize "TS.Weapon.Grip"}} <input type="text" name="system.grip" value="{{system.grip}}"></label>
+    <label>{{localize "TS.Weight"}} <span class="hint">{{system.weight}}</span></label>
+    <label class="span2">{{localize "TS.Ride.Upgrades"}} <input type="text" name="system.upgrades" value="{{system.upgrades}}"></label>
+    {{#if system.broken}}<p class="hint warn span2">{{localize "TS.BrokenItem"}}</p>{{/if}}
+  {{/if}}
+  {{#if is_armor}}
+    <label>{{localize "TS.Armor.Rating"}} <select name="system.rating">{{{tsOptions dieOptions system.rating "value" "label"}}}</select></label>
+    <label>{{localize "TS.Armor.RatingMax"}} <select name="system.ratingMax">{{{tsOptions dieOptions system.ratingMax "value" "label"}}}</select></label>
+    <label>{{localize "TS.Spec.Label"}} <select name="system.spec">{{{tsOptions specOptions system.spec}}}</select></label>
+    <label>{{localize "TS.Weight"}} <input type="number" name="system.weight" value="{{system.weight}}" step="0.25" min="0"></label>
+    <label class="checks"><input type="checkbox" name="system.shield" {{checked system.shield}}> {{localize "TS.Armor.Shield"}}</label>
+    <label class="checks"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "TS.Equipped"}}</label>
+    <label class="span2">{{localize "TS.Ride.Upgrades"}} <input type="text" name="system.upgrades" value="{{system.upgrades}}"></label>
+  {{/if}}
+  {{#if is_gear}}
+    <label class="span2">{{localize "TS.Effects"}} <input type="text" name="system.effects" value="{{system.effects}}"></label>
+    <label>{{localize "TS.Spec.Label"}} <select name="system.spec">{{{tsOptions specOptions system.spec}}}</select></label>
+    <label>{{localize "TS.Weight"}} <input type="number" name="system.weight" value="{{system.weight}}" step="0.25" min="0"></label>
+    <label>{{localize "TS.Quantity"}} <input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></label>
+    <label>{{localize "TS.Gear.Skill"}} <select name="system.skill">{{{tsOptions skillOptions system.skill}}}</select></label>
+    <label>{{localize "TS.Weapon.AccRel"}} <select name="system.accuracy">{{{tsOptions dieOptions system.accuracy "value" "label"}}}</select></label>
+    <label>{{localize "TS.Weapon.AccRelMax"}} <select name="system.accuracyMax">{{{tsOptions dieOptions system.accuracyMax "value" "label"}}}</select></label>
+  {{/if}}
+  {{#if is_app}}
+    <label>{{localize "TS.App.BPL"}} <input type="number" name="system.bpl" value="{{system.bpl}}" min="0"></label>
+    <label>{{localize "TS.App.Type"}} <input type="text" name="system.type" value="{{system.type}}"></label>
+    <label>{{localize "TS.App.RNG"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label>{{localize "TS.App.RT"}} <input type="text" name="system.rt" value="{{system.rt}}"></label>
+    <label>{{localize "TS.App.LT"}} <input type="text" name="system.lt" value="{{system.lt}}"></label>
+    <label>{{localize "TS.Weapon.Skill"}} <select name="system.skill">{{{tsOptions skillOptions system.skill}}}</select></label>
+  {{/if}}
+  {{#if is_contact}}
+    <label class="span2">{{localize "TS.NPC.Role"}} <input type="text" name="system.role" value="{{system.role}}"></label>
+    <label>{{localize "TS.Contact.Rank"}} <input type="number" name="system.rank" value="{{system.rank}}" min="0"></label>
+    <label>{{localize "TS.Contact.Favor"}} <input type="number" name="system.favor" value="{{system.favor}}" min="0"></label>
+    <label>{{localize "TS.Contact.Debt"}} <input type="number" name="system.debt" value="{{system.debt}}" min="0"></label>
+  {{/if}}
+  {{#if is_injury}}
+    <label>{{localize "TS.Crit.KindLabel"}} <select name="system.kind">{{{tsOptions injuryKinds system.kind}}}</select></label>
+    <label>{{localize "TS.Location.Label"}} <select name="system.location">{{{tsOptions locationOptions system.location}}}</select></label>
+    <label class="checks"><input type="checkbox" name="system.lethal" {{checked system.lethal}}> {{localize "TS.Crit.Lethal"}}</label>
+    <label>{{localize "TS.Crit.TimeLimit"}} <select name="system.timeLimit">{{{tsOptions timeOptions system.timeLimit}}}</select></label>
+    <label class="span2">{{localize "TS.Crit.Effect"}} <input type="text" name="system.effect" value="{{system.effect}}"></label>
+    <label class="span2">{{localize "TS.Crit.Healing"}} <input type="text" name="system.healing" value="{{system.healing}}"></label>
+    <label class="checks"><input type="checkbox" name="system.permanent" {{checked system.permanent}}> {{localize "TS.Crit.Permanent"}}</label>
+  {{/if}}
+  </div>
+  {{#if item.actor}}
+  <div class="item-actions">
+    {{#if system.accuracy}}<button type="button" data-action="reliability"><i class="fa-solid fa-wrench"></i> {{localize "TS.Check.ReliabilityRoll"}}</button>{{/if}}
+    {{#if system.ammo}}<button type="button" data-action="ammo"><i class="fa-solid fa-box"></i> {{localize "TS.Check.AmmoRoll"}}</button>{{/if}}
+  </div>
+  {{/if}}
+  <h4>{{localize "TS.Description"}}</h4>
+  <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}}>{{{descriptionHTML}}}</prose-mirror>
+</section>

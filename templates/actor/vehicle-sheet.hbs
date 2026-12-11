@@ -1,0 +1,34 @@
+<div class="vehicle-body">
+  <header class="ts-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img" data-action="editImage" height="80" width="80">
+    <div class="ident">
+      <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+      <div class="grid2">
+        <label>{{localize "TS.Ride.Kind"}} <select name="system.kind" {{disabled (not editable)}}>{{{tsOptions kindOptions system.kind}}}</select></label>
+        <label>{{localize "TS.Ride.Type"}} <input type="text" name="system.type" value="{{system.type}}" {{disabled (not editable)}}></label>
+      </div>
+      {{#if system.wreckedNow}}<span class="tag danger">{{localize "TS.Vehicle.Wrecked"}}</span>{{/if}}
+    </div>
+  </header>
+  <section class="ride-stats wide">
+    <label class="hex-stat">{{localize "TS.Vehicle.MNVR"}}<select name="system.maneuverability" {{disabled (not editable)}}>{{{tsOptions dieOptions system.maneuverability "value" "label"}}}</select></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.AR"}}<span class="pair"><select name="system.armor" {{disabled (not editable)}}>{{{tsOptions dieOptions system.armor "value" "label"}}}</select><a data-action="rollArmor"><i class="fa-solid fa-dice"></i></a></span></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.SSP"}}<input class="short" type="number" name="system.ssp" value="{{system.ssp}}" {{disabled (not editable)}}></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.Speed"}}<input class="short" type="number" name="system.speed" value="{{system.speed}}" {{disabled (not editable)}}></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.Range"}}<input class="short" type="text" name="system.range" value="{{system.range}}" {{disabled (not editable)}}></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.Fuel"}}<input class="short" type="number" name="system.fuel" value="{{system.fuel}}" {{disabled (not editable)}}></label>
+    <label class="hex-stat">{{localize "TS.Vehicle.Size"}}<input class="short" type="text" name="system.size" value="{{system.size}}" {{disabled (not editable)}}></label>
+    <label class="hex-stat">{{localize "TS.CC"}}<input class="short" type="number" name="system.cc" value="{{system.cc}}" {{disabled (not editable)}}></label>
+  </section>
+  <section class="track">
+    <h4>{{localize "TS.Vehicle.Hull"}} {{system.hull.value}} / <input class="short" type="number" name="system.hull.max" value="{{system.hull.max}}" {{disabled (not editable)}}></h4>
+    <div class="boxes">{{#each hullBoxes as |b|}}<a class="hex tiny {{#if b.filled}}filled{{/if}}" data-action="hull" data-value="{{b.n}}"></a>{{/each}}</div>
+    <label class="checks"><input type="checkbox" name="system.wrecked" {{checked system.wrecked}} {{disabled (not editable)}}> {{localize "TS.Vehicle.Wrecked"}}</label>
+  </section>
+  <label class="wide">{{localize "TS.Ride.Upgrades"}} <input type="text" name="system.upgrades" value="{{system.upgrades}}" {{disabled (not editable)}}></label>
+  <label class="wide">{{localize "TS.Vehicle.Cargo"}} <input type="text" name="system.cargo" value="{{system.cargo}}" {{disabled (not editable)}}></label>
+  <section class="ts-prose">
+    <h3>{{localize "TS.Description"}}</h3>
+    <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}}>{{{descriptionHTML}}}</prose-mirror>
+  </section>
+</div>

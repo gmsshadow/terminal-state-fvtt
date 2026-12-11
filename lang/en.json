@@ -1,0 +1,145 @@
+{
+  "TYPES": {
+    "Actor": { "character": "Player Character", "npc": "NPC", "vehicle": "Drone / Vehicle" },
+    "Item": {
+      "talent": "Talent", "augment": "Augment", "weapon": "Weapon", "armor": "Armor", "gear": "Gear",
+      "app": "App", "contact": "Contact", "injury": "Critical Injury"
+    }
+  },
+  "TS": {
+    "Name": "Name", "Handle": "Handle", "Max": "Max", "None": "None", "Broken": "Broken", "BrokenItem": "Broken",
+    "EditMode": "Toggle edit mode", "NewItem": "New {type}", "Description": "Description", "Notes": "Notes",
+    "Biography": "Biography", "Effects": "Effects", "Equipped": "Equipped", "Weight": "Weight", "Quantity": "Quantity",
+    "Datalink": "Datalink die", "AL": "AL", "CC": "CC", "CP": "CP",
+    "AugmentLimitHint": "Augmentation Limit = (Body Max + Cool Max) / 2. Augments beyond it affect Resolve.",
+    "CarryHint": "Carrying Capacity = (Body Max + Tech Max) / 2. Heavy items take 2 rows, light ½.",
+    "ContactPoolHint": "Contact Pool = 2 (4 if Corp) ± Rep contact bonus",
+    "ContactBonusExtra": "Extra",
+    "Abilities": "Concept abilities", "Crits": "Crits", "Trauma": "Trauma", "Glitches": "Glitches",
+    "TrackBonus": "Permanent ±", "Origin": "Origin", "CorpAuthority": "Corp authority", "CrewTheme": "Crew theme",
+    "Lifestyle": "Lifestyle", "DressCode": "Dress code", "Accommodations": "Accommodations",
+    "HumanityType": "Humanity type", "SocialStatus": "Social status", "ConceptLabel": "Concept", "Profession": "Profession",
+    "Problem": "Problem", "Purpose": "Purpose",
+    "Sheet": { "Character": "Terminal State character", "NPC": "Terminal State NPC", "Vehicle": "Terminal State drone/vehicle", "Item": "Terminal State item" },
+    "Tab": { "stats": "Stats", "kit": "Kit", "network": "Network", "background": "Background" },
+    "Section": {
+      "Weapons": "Weapons", "Armor": "Armor", "Augments": "Augments", "Gear": "Gear", "Apps": "Apps", "Injuries": "Critical injuries",
+      "Talents": "Talents", "Contacts": "Contacts", "Background": "Background", "Concept": "Concept & profession",
+      "Relationships": "Relationships", "Appearance": "Appearance", "Hazards": "Hazards", "Addiction": "Addiction"
+    },
+    "Attribute": { "body": "Body", "flex": "Flex", "tech": "Tech", "cool": "Cool" },
+    "Skill": {
+      "endure": "Endure", "force": "Force", "melee": "Melee", "agility": "Agility", "shoot": "Shoot", "stealth": "Stealth",
+      "datamine": "Datamine", "fix": "Fix", "heal": "Heal", "observe": "Observe", "persuade": "Persuade", "street": "Street",
+      "drive": "Drive", "driveHint": "Rolled with a drone or vehicle's Maneuverability"
+    },
+    "Condition": { "wounded": "Wounded", "fatigued": "Fatigued", "confused": "Confused", "unnerved": "Unnerved" },
+    "Track": { "health": "Health", "resolve": "Resolve", "firewall": "Firewall" },
+    "Harm": { "health": "Damage", "resolve": "Stress", "firewall": "Breach" },
+    "Hazard": { "radiation": "Radiation", "sick": "Sick", "hungry": "Hungry", "thirsty": "Thirsty", "cold": "Cold", "blinded": "Blinded", "exhausted": "Exhausted" },
+    "Addiction": { "Drug": "Drug", "Dependency": "Dependency / tolerance", "Overdose": "Overdose" },
+    "Humanity": { "fabricant": "Fabricant", "human": "Human", "neo": "Neo", "ringer": "Ringer" },
+    "Status": { "exile": "Exile", "cop": "Cop", "punk": "Punk", "citizen": "Citizen", "corp": "Corp", "elite": "Elite" },
+    "Concept": { "active": "Active", "errant": "Errant", "factor": "Factor", "ghost": "Ghost", "hacker": "Hacker", "idol": "Idol", "patch": "Patch", "savant": "Savant", "tank": "Tank" },
+    "Renown": { "unknown": "Unknown", "local": "Local", "regional": "Regional", "global": "Global", "offworld": "Off-world" },
+    "Difficulty": { "trivial": "Trivial", "simple": "Simple", "easy": "Easy", "average": "Average", "demanding": "Demanding", "hard": "Hard", "formidable": "Formidable" },
+    "Spec": { "Label": "Spec", "street": "Street", "consumer": "Consumer", "military": "Military", "rare": "Rare" },
+    "Size": { "Label": "Size", "tiny": "Tiny", "light": "Light", "standard": "Standard", "heavy": "Heavy" },
+    "Location": { "Label": "Location", "leg": "Leg", "arm": "Arm", "torso": "Torso", "head": "Head" },
+    "Time": { "round": "Round", "stretch": "Stretch", "shift": "Shift" },
+    "TalentKind": { "concept": "Concept", "professional": "Professional", "general": "General" },
+    "AugmentKind": { "cybernetic": "Cybernetic", "biomorphic": "Biomorphic", "cosmetic": "Cosmetic", "medical": "Medical", "datalink": "Datalink" },
+    "WeaponCategory": { "ranged": "Ranged", "melee": "Melee" },
+    "Dice": { "attribute": "Attribute die", "skill": "Skill die", "accuracy": "Accuracy die", "datalink": "Datalink die", "pride": "Pride D12", "armor": "Armor die", "check": "Check die" },
+    "Look": { "Hair": "Hair", "Face": "Face", "Clothes": "Clothes", "Affectation": "Affectation", "Age": "Age", "Height": "Height", "Weight": "Weight", "Description": "Description" },
+    "Rel": { "PC": "PC", "Relationship": "Relationship", "Ally": "Ally", "Rival": "Rival" },
+    "AP": {
+      "Label": "AP", "Hint": "Advancement Points. 5 AP buys a skill step or a talent.", "Advance": "Advance",
+      "AdvanceSkill": "Step up this skill (5 AP)", "AdvanceAttribute": "Step up this attribute (new max × 3 AP)",
+      "ConceptAbility": "Concept ability", "ConceptHint": "New concept ability: (abilities after) × 5 AP",
+      "NotEnough": "You need {n} AP.", "AtMax": "Already at D12.", "Confirm": "Spend {n} AP on {what}?"
+    },
+    "Rep": {
+      "Label": "Rep", "Rating": "Rating", "DMZ": "DMZ", "Social": "Social", "ContactBonus": "Contacts", "Pay": "Pay",
+      "Suggested": "Starting Rep from status, concept and humanity", "Use": "Use it"
+    },
+    "Cred": {
+      "Label": "Cred", "Check": "Credit check", "ChecksHint": "Credit checks used this session (Rep / 2, max 6)",
+      "ChecksLeft": "Checks left", "Start": "Scenario start", "Extend": "Extend credit", "ExtendHint": "Take a debt or call in a favor: step Cred up once",
+      "Out": "Out of Cred until the next scenario.", "NoChecks": "No credit checks left this session (rolling anyway)."
+    },
+    "Style": { "Label": "Style", "Start": "Session start" },
+    "Pride": { "Label": "Pride", "Used": "Used this session", "Lost": "Lost" },
+    "Talent": { "Kind": "Kind", "Boost": "Boost (Style)" },
+    "Augment": { "Kind": "Kind", "Load": "AL slots", "Shutdown": "Shut down" },
+    "Armor": {
+      "Label": "Armor", "Rating": "Armor rating", "RatingMax": "Rating (undamaged)", "Shield": "Shield", "Roll": "Roll armor",
+      "Incoming": "Incoming damage", "Result": "{n} damage gets through"
+    },
+    "Weapon": {
+      "Category": "Category", "Skill": "Skill", "Type": "Type", "Dmg": "DMG", "CT": "CT", "AccRel": "ACC/REL", "AccRelMax": "ACC/REL (as built)",
+      "Ammo": "Ammo", "Reloads": "Reloads", "Projectile": "Projectile", "Features": "Features", "Range": "RNG", "Grip": "Grip"
+    },
+    "Gear": { "Skill": "Helps skill" },
+    "App": { "BPL": "BPL", "Type": "Type", "RNG": "RNG", "RT": "RT", "LT": "LT" },
+    "Contact": { "Rank": "Rank", "Favor": "Favor", "Debt": "Debt" },
+    "NPC": { "Role": "Role", "Minor": "Minor NPC (a crit takes them out)" },
+    "Ride": {
+      "drone": "Drone", "vehicle": "Vehicle", "Kind": "Kind", "Type": "Type", "Skill": "Skill", "Upgrades": "Upgrades", "Which": "Which ride"
+    },
+    "Vehicle": {
+      "Maneuverability": "Maneuverability", "MNVR": "MNVR", "Hull": "Hull", "AR": "AR", "SSP": "SSP", "Speed": "Speed",
+      "Range": "RNG", "Fuel": "Fuel", "Size": "Size", "Cargo": "Cargo", "Wrecked": "Wrecked"
+    },
+    "Item": { "Use": "Use / roll" },
+    "Roll": {
+      "DialogTitle": "Roll: {name}", "Skill": "Skill", "Attribute": "Attribute", "NoSkill": "No skill (attribute only)",
+      "Difficulty": "Difficulty", "Modifier": "Extra steps (±)", "Gear": "Gear accuracy dice", "SpendStyle": "Spend Style",
+      "StyleNoPush": "Doing it with Style: you can't push this roll.", "Help": "Help successes", "Datalink": "Add datalink die (spoof / custom hack)",
+      "Passive": "Passive roll (can't push)", "Roll": "Roll",
+      "NoDiceHint": "No dice left: roll 2D6, both must show 6+.", "OverStepHint": "Both dice at D12: {n} extra step(s) become Style.",
+      "ConditionHint": "this attribute is stepped down", "NoDiceLine": "Desperate roll: both dice needed 6+.",
+      "OverStepStyle": "+{n} Style from extra steps", "StyleSpentLine": "Style: +{n} successes", "HelpLine": "Help: +{n} successes",
+      "PushedLine": "Pushed", "PrideLine": "Pride invoked (+D12)", "Damage": "Damage {n}", "CritHit": "Crit threshold reached!",
+      "ApplyDamage": "Apply {n} damage", "Push": "Push", "NpcPush": "Push (2 Edge)", "InvokePride": "Invoke Pride",
+      "ToStyle": "Extra success → 1 Style", "TakeCondition": "Take the Condition", "LowerReliability": "Lower gear reliability instead",
+      "Success": "Success", "Successes": "{n} successes", "Failure": "Failure", "MishapTitle": "Mishap",
+      "Mishap": "Mishap: take a Condition. This roll can't be pushed.", "MishapGear": "Mishap: take a Condition, or lower the gear's reliability. This roll can't be pushed.",
+      "NotYours": "That roll isn't yours.", "NoPush": "This roll can't be pushed.", "NoTarget": "Target or select a token first.",
+      "NoActor": "Select a token or assign a character.", "PrideUnavailable": "Your Pride isn't available.", "PrideLost": "Still failed: the Pride is lost.",
+      "MishapCondition": "Mishap: {name}", "MishapConditionHeld": "Mishap: already {name} (Referee decides)"
+    },
+    "Push": {
+      "Condition": "Failed push: {name}", "ConditionHeld": "Failed push: already {name} (Referee decides)", "Style": "+1 Style for looking good failing",
+      "GearDamaged": "{name}: reliability steps down", "GearHeld": "{name}: reliability holds ({n})",
+      "Fumble": "A 1 was rolled: fumble, lose your next fast action.", "Jam": "A 1 was rolled: jam, a fast action to reset the gear."
+    },
+    "Damage": {
+      "Title": "Damage", "Taken": "{n} {track} lost", "ArmorBlocked": "Armor stopped {n}", "ArmorDegraded": "Armor steps down {n}",
+      "Broken": "Broken!", "Critical": "Critical injury", "MinorNpcOut": "Minor NPC: killed or out of action.",
+      "Breakdown": "Resolve at zero: breakdown, roll mental trauma."
+    },
+    "Crit": {
+      "Title": "Critical injury", "TraumaTitle": "Mental trauma", "Roll": "Roll crit", "RollTrauma": "Roll trauma",
+      "Location": "Hit location {n}: {name}", "NoTable": "No RollTable named \"{name}\" in this world: use the book's table.",
+      "Lethal": "Lethal", "TimeLimit": "Time limit", "Effect": "Effect", "Healing": "Healing", "Permanent": "Permanent", "KindLabel": "Kind",
+      "Kind": { "physical": "Physical", "mental": "Mental", "fabricant": "Fabricant" }
+    },
+    "Check": {
+      "Reliability": "Reliability: {name}", "Ammo": "Ammo: {name}", "ReliabilityRoll": "Roll reliability", "AmmoRoll": "Roll ammo",
+      "Holds": "Holds at {die}", "Drops": "Steps down to {die}", "Out": "Down to zero", "Empty": "Nothing to roll."
+    },
+    "Edge": {
+      "Title": "Edge", "Hint": "The Referee gains Edge whenever a player spends Style. Edge doesn't carry over between sessions.",
+      "NewSession": "New session", "NewSessionHint": "Reset every PC's Style to its starting value, restore Pride and credit checks, and clear Edge?",
+      "NewScenario": "New scenario", "NewScenarioHint": "Reset every PC's Cred to their Rep rating?",
+      "SessionDone": "New session: Style, Pride and credit checks reset.", "ScenarioDone": "New scenario: Cred reset.",
+      "NotEnough": "Not enough Edge (needs {n}).", "Spent": "Referee spent {n} Edge"
+    },
+    "Settings": {
+      "Edge": "Edge",
+      "CritTablePrefix": { "Name": "Critical injury table prefix", "Hint": "Crits draw from world RollTables named \"<prefix>: Leg\", \"<prefix>: Arm\", \"<prefix>: Torso\", \"<prefix>: Head\" and \"<prefix>: Mental\" if they exist." },
+      "AutoArmor": { "Name": "Roll armor automatically", "Hint": "When damage is applied from a chat card, roll the target's equipped armor first." }
+    }
+  }
+}

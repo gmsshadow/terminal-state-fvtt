@@ -1,0 +1,45 @@
+{
+  "id": "terminal-state",
+  "title": "Terminal State (TRMNL.ST8)",
+  "description": "An unofficial Foundry VTT system for Terminal State, a cyberpunk Year Zero Engine game. Step-dice rolls with pushing, Pride, Style and the Referee's Edge, plus augments, apps, contacts, drones and vehicles.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    { "name": "gmsshadow", "url": "https://github.com/gmsshadow" }
+  ],
+  "esmodules": ["module/ts.mjs"],
+  "styles": ["styles/ts.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["biography", "notes"] },
+      "npc": { "htmlFields": ["description", "notes"] },
+      "vehicle": { "htmlFields": ["description"] }
+    },
+    "Item": {
+      "talent": { "htmlFields": ["description"] },
+      "augment": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "armor": { "htmlFields": ["description"] },
+      "gear": { "htmlFields": ["description"] },
+      "app": { "htmlFields": ["description"] },
+      "contact": { "htmlFields": ["description"] },
+      "injury": { "htmlFields": ["description"] }
+    }
+  },
+  "grid": { "distance": 1, "units": "m", "diagonals": 0 },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "resolve",
+  "initiative": "1d10 + @tiebreak",
+  "url": "https://github.com/gmsshadow/terminal-state-fvtt",
+  "manifest": "https://github.com/gmsshadow/terminal-state-fvtt/releases/latest/download/system.json",
+  "download": "https://github.com/gmsshadow/terminal-state-fvtt/releases/download/v0.1.0/terminal-state.zip",
+  "license": "LICENSE.md",
+  "readme": "README.md",
+  "flags": {}
+}

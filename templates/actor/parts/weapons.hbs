@@ -1,0 +1,32 @@
+<section class="ts-list">
+  <h3>{{localize "TS.Section.Weapons"}}
+    {{#if editable}}<a class="add" data-action="itemCreate" data-type="weapon" data-category="ranged"><i class="fa-solid fa-plus"></i> {{localize "TS.WeaponCategory.ranged"}}</a>
+    <a class="add" data-action="itemCreate" data-type="weapon" data-category="melee"><i class="fa-solid fa-plus"></i> {{localize "TS.WeaponCategory.melee"}}</a>{{/if}}
+  </h3>
+  <table>
+    <thead><tr><th></th><th>{{localize "TS.Weapon.Dmg"}}</th><th>{{localize "TS.Weapon.CT"}}</th><th>{{localize "TS.Weapon.AccRel"}}</th><th>{{localize "TS.Weapon.Ammo"}}</th><th>{{localize "TS.Weapon.Range"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each weapons as |w|}}
+    <tr data-item-id="{{w.id}}" class="{{#if w.broken}}broken{{/if}}">
+      <td class="name"><a data-action="rollWeapon"><i class="fa-solid fa-crosshairs"></i> {{w.name}}</a> <span class="tag">{{w.skill}}</span>{{#if w.spec}} <span class="tag">{{w.spec}}</span>{{/if}}{{#if w.broken}} <span class="tag danger">{{localize "TS.BrokenItem"}}</span>{{/if}}</td>
+      <td>{{w.damage}}</td><td>{{w.ct}}</td>
+      <td><a data-action="itemReliability" data-tooltip="{{localize 'TS.Check.ReliabilityRoll'}}">{{w.accuracy}}</a></td>
+      <td>{{#if w.ammo}}<a data-action="itemAmmo" data-tooltip="{{localize 'TS.Check.AmmoRoll'}}">{{w.ammo}}</a>{{#if w.reloads}} <span class="hint">({{w.reloads}})</span>{{/if}}{{/if}}</td>
+      <td>{{w.range}}</td>
+      <td class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+    </tr>
+    {{else}}<tr><td colspan="7" class="empty">{{localize "TS.None"}}</td></tr>{{/each}}
+    </tbody>
+  </table>
+  <h3>{{localize "TS.Section.Armor"}} {{#if editable}}<a class="add" data-action="itemCreate" data-type="armor"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <ul class="rows">
+    {{#each armor as |a|}}
+    <li data-item-id="{{a.id}}" class="{{#if a.broken}}broken{{/if}}">
+      <a class="toggle {{#if a.equipped}}on{{/if}}" data-action="itemToggle" data-tooltip="{{localize 'TS.Equipped'}}"><i class="fa-solid fa-shield-halved"></i></a>
+      <span class="grow">{{a.name}}{{#if a.shield}} <span class="tag">{{localize "TS.Armor.Shield"}}</span>{{/if}}{{#if a.spec}} <span class="tag">{{a.spec}}</span>{{/if}}</span>
+      <a class="hex small" data-action="rollArmor" data-tooltip="{{localize 'TS.Armor.Roll'}}">{{a.rating}}</a>
+      <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+    </li>
+    {{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}
+  </ul>
+</section>

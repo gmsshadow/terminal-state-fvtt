@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Terminal State for Foundry VTT
+   After the TRMNL.ST8 character sheet: white paper, black ink, hexagons and slashes,
+   with a neon accent.
+   ========================================================================== */
+
+:root {
+  --ts-ink: #121214;
+  --ts-paper: #f7f7f5;
+  --ts-panel: #ffffff;
+  --ts-accent: #ff2d75;
+  --ts-accent2: #00b8d4;
+  --ts-line: color-mix(in srgb, var(--ts-ink) 20%, transparent);
+  --ts-muted: color-mix(in srgb, var(--ts-ink) 55%, var(--ts-paper));
+  --ts-success: #12a150;
+  --ts-danger: #d0103a;
+  --ts-heading: "Orbitron", "Audiowide", "Eurostile", "Bank Gothic", "Arial Narrow", sans-serif;
+  --ts-body: "Signika", system-ui, sans-serif;
+  --ts-hex: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+/* --------------------------------------------------------------------------
+   Window shell
+   -------------------------------------------------------------------------- */
+.ts.application { --color-text-primary: var(--ts-ink); font-family: var(--ts-body); color: var(--ts-ink); }
+.ts.application .window-header {
+  background: var(--ts-ink); color: #fff; border-bottom: 3px solid var(--ts-accent);
+  font-family: var(--ts-heading); letter-spacing: 0.08em; text-transform: uppercase; font-style: italic;
+}
+.ts.application .window-header button { color: #fff; }
+.ts.application .window-content { background: var(--ts-paper); color: var(--ts-ink); padding: 0; }
+.ts.application.sheet .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.ts.application table { background: transparent; border: none; margin: 0; }
+.ts.application table thead, .ts.application table tr, .ts.application table tr:nth-child(odd), .ts.application table tr:nth-child(even) {
+  background: transparent; color: var(--ts-ink); text-shadow: none;
+}
+.ts.application table th { color: var(--ts-muted); border: none; font-weight: 600; text-align: left; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; }
+.ts.application table td { border-bottom: 1px solid var(--ts-line); padding: 3px 4px; }
+.ts input[type="text"], .ts input[type="number"], .ts select, .ts textarea {
+  background: #fff; color: var(--ts-ink); border: none; border-bottom: 1px solid var(--ts-ink); border-radius: 0; font-family: var(--ts-body);
+}
+.ts input:disabled, .ts select:disabled, .ts textarea:disabled { background: transparent; color: var(--ts-ink); opacity: 1; }
+.ts input:focus, .ts select:focus, .ts textarea:focus { outline: 2px solid var(--ts-accent2); outline-offset: 0; box-shadow: none; }
+.ts input.short { width: 3.2em; text-align: center; }
+.ts a { color: inherit; cursor: pointer; }
+.ts a:hover { color: var(--ts-accent); text-shadow: none; }
+.ts .hint { color: var(--ts-muted); font-size: 0.82em; margin: 0.2rem 0; }
+.ts .hint.warn, .ts .warn { color: var(--ts-danger); }
+.ts .empty { color: var(--ts-muted); font-style: italic; }
+.ts .tag {
+  display: inline-block; padding: 0 0.45em; border: 1px solid var(--ts-ink); font-size: 0.72em; text-transform: uppercase;
+  letter-spacing: 0.04em; white-space: nowrap; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); padding-inline: 0.7em;
+}
+.ts .tag.danger { background: var(--ts-danger); color: #fff; border-color: var(--ts-danger); }
+.ts label { font-size: 0.85em; }
+.ts .checks { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+/* --------------------------------------------------------------------------
+   Hexagons
+   -------------------------------------------------------------------------- */
+.ts .hex {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; isolation: isolate; position: relative;
+  width: 2.1em; height: 1.85em; clip-path: var(--ts-hex); background: var(--ts-ink); border: none; padding: 0;
+  font-family: var(--ts-heading); font-weight: 700; font-size: 0.9em; color: var(--ts-ink); line-height: 1; text-align: center;
+}
+.ts .hex::before { content: ""; position: absolute; inset: 2px; clip-path: var(--ts-hex); background: #fff; z-index: -1; }
+.ts .hex.big { width: 3.4em; height: 3em; font-size: 1.15em; }
+.ts .hex.small { width: 2.3em; height: 2em; font-size: 0.85em; }
+.ts .hex.tiny { width: 1.25em; height: 1.1em; }
+.ts .hex.filled::before { background: var(--ts-accent); }
+.ts .hex.stepped::before { background: color-mix(in srgb, var(--ts-danger) 18%, #fff); }
+.ts input.hex { background: #fff; outline: 2px solid var(--ts-ink); outline-offset: -2px; }
+.ts .hex-stat { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; }
+.ts .hex-stat.inline { flex-direction: row; gap: 0.3em; font-size: 0.7em; vertical-align: middle; }
+
+/* --------------------------------------------------------------------------
+   Header and tabs
+   -------------------------------------------------------------------------- */
+.ts .ts-header { display: flex; gap: 0.75rem; align-items: center; padding: 0.6rem 0.9rem; background: #fff; border-bottom: 2px solid var(--ts-ink); position: relative; }
+.ts .ts-header .portrait { width: 88px; height: 88px; object-fit: cover; border: 2px solid var(--ts-ink); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.ts .ts-header.item .portrait, .ts .ts-header.npc .portrait { width: 64px; height: 64px; }
+.ts .ts-header .ident { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.ts .ts-header .brand { font-family: var(--ts-heading); font-style: italic; font-weight: 900; letter-spacing: 0.12em; font-size: 0.8em; }
+.ts .ts-header .brand span { color: var(--ts-accent); }
+.ts .ts-header .name { font-family: var(--ts-heading); font-size: 1.5em; font-weight: 700; text-transform: uppercase; height: auto; border-bottom: 2px solid var(--ts-ink); }
+.ts .ts-header .handle { display: flex; gap: 0.5em; align-items: center; text-transform: uppercase; font-size: 0.75em; }
+.ts .ts-header .handle input { flex: 1; }
+.ts .ts-header .tagline { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.ts .ts-header .ap { text-align: center; }
+.ts .ts-header .mini-buttons { display: flex; gap: 0.5em; font-size: 0.8em; }
+.ts .ts-header .edit-toggle, .ts .ts-header .use { position: absolute; top: 0.4rem; right: 0.6rem; font-size: 1.1em; color: var(--ts-muted); }
+.ts .ts-header .edit-toggle.on { color: var(--ts-accent); }
+
+.ts .ts-tabs { display: flex; gap: 0; background: var(--ts-ink); padding: 0 0.6rem; border: none; margin: 0; }
+.ts .ts-tabs a {
+  padding: 0.4rem 1rem; color: #ddd; font-family: var(--ts-heading); text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.08em;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.ts .ts-tabs a.active { background: var(--ts-paper); color: var(--ts-ink); }
+.ts .ts-tabs a:hover { color: var(--ts-accent); }
+.ts .ts-tab { padding: 0.6rem 0.9rem 1rem; overflow-y: auto; flex: 1; }
+.ts .ts-tab:not(.active) { display: none; }
+
+.ts h3 {
+  font-family: var(--ts-heading); font-style: italic; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1em;
+  border-bottom: 2px solid var(--ts-ink); margin: 0.8rem 0 0.35rem; padding-bottom: 2px; display: flex; gap: 0.6rem; align-items: center;
+}
+.ts h3::after { content: "////"; color: var(--ts-accent); letter-spacing: -0.1em; font-weight: 900; }
+.ts h3 .add { margin-left: auto; font-size: 0.7em; font-style: normal; color: var(--ts-muted); }
+.ts h3 .add + .add { margin-left: 0; }
+.ts h3 .add:hover { color: var(--ts-accent); }
+.ts h4 { font-family: var(--ts-heading); text-transform: uppercase; font-size: 0.85em; margin: 0; border: none; }
+
+/* --------------------------------------------------------------------------
+   Attributes and skills
+   -------------------------------------------------------------------------- */
+.ts .ts-attributes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.ts .attr-block { background: #fff; border: 1px solid var(--ts-line); padding: 0.4rem 0.5rem; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+.ts .attr-head { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.ts .attr-name { font-family: var(--ts-heading); font-weight: 900; font-size: 1.1em; text-transform: uppercase; font-style: italic; }
+.ts .cond { display: inline-flex; align-items: center; gap: 0.25em; font-size: 0.68em; text-transform: uppercase; color: var(--ts-muted); }
+.ts .cond.on { color: var(--ts-danger); font-weight: 700; }
+.ts .cond.on .hex::before { background: var(--ts-danger); }
+.ts .attr-max { display: flex; gap: 0.35em; align-items: center; font-size: 0.75em; text-transform: uppercase; margin: 0.2rem 0; }
+.ts .attr-max select { width: auto; }
+.ts .skills { list-style: none; margin: 0.2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.ts .skills li { display: flex; align-items: center; gap: 0.4rem; }
+.ts .skills select { width: 4em; }
+.ts .skill-name { text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.04em; flex: 1; border-bottom: 1px solid var(--ts-line); }
+.ts .adv { color: var(--ts-accent2); }
+.ts .drive-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; padding: 0.3rem 0.5rem; background: #fff; border: 1px solid var(--ts-line); }
+.ts .drive-row .label { font-family: var(--ts-heading); text-transform: uppercase; font-weight: 700; }
+.ts .drive-row select { width: 5em; }
+
+/* --------------------------------------------------------------------------
+   Tracks, economy
+   -------------------------------------------------------------------------- */
+.ts .ts-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.5rem; }
+.ts .track { background: #fff; border: 1px solid var(--ts-line); padding: 0.4rem 0.5rem; }
+.ts .track.broken { border-color: var(--ts-danger); box-shadow: inset 0 0 0 1px var(--ts-danger); }
+.ts .track-head { display: flex; gap: 0.5rem; align-items: center; }
+.ts .boxes { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.3rem; }
+.ts .track .bonus { display: flex; gap: 0.4em; align-items: center; margin-top: 0.3rem; }
+.ts .track .bonus input { width: 3em; }
+.ts .ts-text3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.4rem; }
+.ts .ts-text3 label { display: flex; flex-direction: column; text-transform: uppercase; font-size: 0.72em; }
+.ts .ts-text3 textarea { min-height: 2.5em; resize: vertical; }
+.ts .ts-economy { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0.6rem; margin-top: 0.7rem; }
+.ts .ts-economy > div { background: #fff; border: 1px solid var(--ts-line); padding: 0.4rem 0.5rem; }
+.ts .ts-economy .hexes { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.ts .ts-economy select { width: 5em; }
+
+/* --------------------------------------------------------------------------
+   Lists
+   -------------------------------------------------------------------------- */
+.ts .rows { list-style: none; margin: 0; padding: 0; }
+.ts .rows li { display: flex; gap: 0.4rem; align-items: center; padding: 3px 2px; border-bottom: 1px solid var(--ts-line); }
+.ts .rows li .grow { flex: 1; font-weight: 600; }
+.ts .rows li .effects { flex: 1.4; color: var(--ts-muted); font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts .rows li.broken, .ts tr.broken { opacity: 0.55; }
+.ts .rows li.lethal .grow { color: var(--ts-danger); }
+.ts .controls { display: inline-flex; gap: 0.5em; color: var(--ts-muted); white-space: nowrap; }
+.ts td.name { font-weight: 600; }
+.ts .toggle { color: var(--ts-muted); }
+.ts .toggle.on { color: var(--ts-accent2); }
+.ts label.wide { display: flex; gap: 0.5em; align-items: center; margin-top: 0.4rem; text-transform: uppercase; font-size: 0.75em; }
+.ts label.wide input { flex: 1; }
+.ts label.inline { display: inline-flex; gap: 0.3em; align-items: center; font-size: 0.7em; }
+.ts .relationships input[type="text"] { width: 100%; }
+
+.ts .ts-rides { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.ts .ride { background: #fff; border: 1px solid var(--ts-line); padding: 0.2rem 0.5rem 0.5rem; }
+.ts .ride.broken { border-color: var(--ts-danger); }
+.ts .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.6rem; }
+.ts .grid2 label { display: flex; flex-direction: column; text-transform: uppercase; font-size: 0.72em; }
+.ts .grid2 .span2 { grid-column: span 2; }
+.ts .ride-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.ts .ride-stats.wide { padding: 0.6rem 0.9rem; }
+.ts .ride-stats select { width: 5em; min-width: 5em; }
+.ts .pair { display: inline-flex; gap: 0.2em; align-items: center; }
+
+.ts .ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.4rem; }
+.ts fieldset { background: #fff; border: 1px solid var(--ts-line); margin: 0; padding: 0.3rem 0.6rem 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.ts fieldset > label { display: flex; flex-direction: column; text-transform: uppercase; font-size: 0.72em; }
+.ts fieldset > label.checks { flex-direction: row; }
+.ts legend { font-family: var(--ts-heading); text-transform: uppercase; font-style: italic; font-weight: 700; padding: 0 0.3em; }
+.ts legend.sub { margin-top: 0.4rem; }
+.ts .radiation { display: flex; gap: 0.5rem; align-items: center; }
+.ts .radiation .label { font-size: 0.72em; text-transform: uppercase; }
+.ts .hazards { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ts .ts-prose prose-mirror { min-height: 6em; background: #fff; border: 1px solid var(--ts-line); display: block; }
+
+.ts.npc .npc-body, .ts.vehicle .vehicle-body { padding-bottom: 1rem; overflow-y: auto; flex: 1; }
+.ts.npc .ts-attributes, .ts.npc .ts-tracks, .ts.npc .ts-list, .ts.npc .ts-prose { margin-inline: 0.8rem; }
+.ts.vehicle .track, .ts.vehicle label.wide, .ts.vehicle .ts-prose { margin-inline: 0.9rem; }
+
+/* --------------------------------------------------------------------------
+   Item sheet
+   -------------------------------------------------------------------------- */
+.ts.item .item-body { padding: 0.6rem 0.9rem 0.9rem; }
+.ts.item .item-actions { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+.ts.item prose-mirror { min-height: 6em; background: #fff; border: 1px solid var(--ts-line); display: block; }
+.ts.item .ts-header .use { top: auto; }
+
+/* --------------------------------------------------------------------------
+   Roll dialog and Edge
+   -------------------------------------------------------------------------- */
+.ts-roll-dialog .roll-dialog-body, .ts-edge .edge-body { padding: 0.7rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.ts-roll-dialog .form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.ts-roll-dialog .form-row label, .ts-roll-dialog label.form-row { display: flex; flex-direction: column; text-transform: uppercase; font-size: 0.75em; }
+.ts-roll-dialog .form-row.checks label { flex-direction: row; gap: 0.3em; align-items: center; }
+.ts-roll-dialog .dice-preview { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; padding: 0.4rem; background: var(--ts-ink); }
+.ts .die {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.4em; height: 2.1em; clip-path: var(--ts-hex);
+  background: #fff; color: var(--ts-ink); font-family: var(--ts-heading); font-weight: 700; font-size: 0.85em;
+}
+.ts .die.src-skill { background: #2b2b30; color: #fff; }
+.ts .die.src-accuracy { background: var(--ts-accent2); color: #fff; }
+.ts .die.src-datalink { background: #7c3aed; color: #fff; }
+.ts .die.src-pride { background: #f5b400; }
+.ts-roll-dialog .sources { border: 1px solid var(--ts-line); background: #fff; display: flex; flex-direction: column; gap: 0.2rem; }
+.ts-roll-dialog .source { display: flex; gap: 0.4em; align-items: center; }
+.ts-roll-dialog .source .s-label { flex: 1; }
+.ts-roll-dialog .source.dim { opacity: 0.6; }
+.ts .pill, .ts .form-footer button, .ts .edge-buttons button, .ts .item-actions button {
+  background: var(--ts-ink); color: #fff; border: none; font-family: var(--ts-heading); text-transform: uppercase; letter-spacing: 0.06em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding: 0.3rem 1rem;
+}
+.ts .pill.accent, .ts .form-footer button { background: var(--ts-accent); }
+.ts-edge .edge-value { display: flex; justify-content: center; font-size: 1.6em; }
+.ts-edge .edge-buttons { display: flex; gap: 0.4rem; justify-content: center; }
+
+/* --------------------------------------------------------------------------
+   Chat cards
+   -------------------------------------------------------------------------- */
+.ts-card { font-family: var(--ts-body); color: var(--ts-ink); background: #fff; border: 1px solid var(--ts-ink); }
+.ts-card .card-header { background: var(--ts-ink); color: #fff; padding: 0.25rem 0.5rem; border-bottom: 3px solid var(--ts-accent); }
+.ts-card .card-header h3 { margin: 0; border: none; color: #fff; font-family: var(--ts-heading); font-size: 1em; text-transform: uppercase; font-style: italic; letter-spacing: 0.05em; }
+.ts-card .card-header h3::after { content: none; }
+.ts-card .subtitle { font-size: 0.75em; color: #ccc; }
+.ts-card .card-dice { list-style: none; margin: 0; padding: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
+.ts-card .card-dice .die {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.3em; height: 2em; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: #e9e9ec; font-family: var(--ts-heading, sans-serif); font-weight: 700;
+}
+.ts-card .card-dice .die.src-skill { background: #2b2b30; color: #fff; }
+.ts-card .card-dice .die.src-accuracy { background: #00b8d4; color: #fff; }
+.ts-card .card-dice .die.src-datalink { background: #7c3aed; color: #fff; }
+.ts-card .card-dice .die.src-pride { background: #f5b400; }
+.ts-card .card-dice .die.success { background: #12a150; color: #fff; }
+.ts-card .card-dice .die.double { background: #0b7a3b; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+.ts-card .card-dice .die.bane { background: #d0103a; color: #fff; }
+.ts-card .card-dice .die.pushed { outline: 2px dashed #ff2d75; }
+.ts-card .card-outcome { text-align: center; font-family: var(--ts-heading); text-transform: uppercase; font-weight: 700; padding: 0.15rem; }
+.ts-card.outcome-success .card-outcome { color: #12a150; }
+.ts-card.outcome-failure .card-outcome { color: #d0103a; }
+.ts-card .card-mishap { text-align: center; background: #d0103a; color: #fff; font-weight: 700; text-transform: uppercase; font-size: 0.85em; }
+.ts-card .card-lines { margin: 0; padding: 0.3rem 0.6rem 0.3rem 1.4rem; font-size: 0.85em; }
+.ts-card .card-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.35rem; }
+.ts-card .card-buttons button { flex: 1 1 45%; font-size: 0.8em; line-height: 1.6; background: #121214; color: #fff; border: none; }
+.ts-card .card-buttons button:hover { background: #ff2d75; }
+
+/* --------------------------------------------------------------------------
+   Fixes after live testing in Foundry 14
+   -------------------------------------------------------------------------- */
+.ts .tag { border: none; background: #e4e4e8; color: var(--ts-ink); }
+.ts .tag.danger { background: var(--ts-danger); color: #fff; }
+.ts.application table thead { border: none; outline: none; box-shadow: none; }
+.ts.application table thead th { border-bottom: 1px solid var(--ts-ink); }
+.ts .hex.small { width: 2.6em; height: 2.1em; font-size: 0.8em; }
+.ts input[type="number"]::-webkit-inner-spin-button, .ts input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ts input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.ts input.hex.big { width: 3.4em; height: 3em; padding: 0; font-size: 1.15em; }
+.ts-roll-dialog fieldset.sources > label.source { flex-direction: row; align-items: center; gap: 0.5em; text-transform: none; font-size: 0.85em; }
+.ts-roll-dialog fieldset.sources input[type="checkbox"] { margin: 0; flex: none; }
+.ts .ts-header .portrait { background: #e4e4e8; }
+.ts .skills select, .ts .drive-row select, .ts .attr-max select { width: 4.8em; min-width: 4.8em; }
+.ts .rep-input { width: 3.5em; text-align: center; font-family: var(--ts-heading); font-size: 1.2em; }
+.ts .ts-header .ident .tag { align-self: flex-start; }
+.ts-edge .edge-buttons { flex-wrap: wrap; }
+.ts-edge .edge-buttons button { white-space: nowrap; font-size: 0.75em; flex: 1; }

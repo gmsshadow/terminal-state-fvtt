@@ -1,0 +1,23 @@
+<div class="ts-card outcome-{{outcome}}">
+  <header class="card-header">
+    <h3>{{title}}</h3>
+    {{#if subtitle}}<div class="subtitle">{{subtitle}}</div>{{/if}}
+  </header>
+  {{#if dice.length}}
+  <ol class="card-dice">
+    {{#each dice as |d|}}
+    <li class="die src-{{d.source}} d{{d.size}} {{#if d.success}}success{{/if}} {{#if d.double}}double{{/if}} {{#if d.bane}}bane{{/if}} {{#if d.pushed}}pushed{{/if}}" data-tooltip="{{d.label}} D{{d.size}}">{{d.result}}</li>
+    {{/each}}
+  </ol>
+  {{/if}}
+  {{#if outcomeLabel}}<div class="card-outcome">{{outcomeLabel}}</div>{{/if}}
+  {{#if mishap}}<div class="card-mishap"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "TS.Roll.MishapTitle"}}</div>{{/if}}
+  {{#if lines.length}}<ul class="card-lines">{{#each lines as |l|}}<li>{{{l}}}</li>{{/each}}</ul>{{/if}}
+  {{#if buttons.length}}
+  <div class="card-buttons">
+    {{#each buttons as |b|}}
+    <button type="button" data-ts-action="{{b.action}}" {{#if b.gm}}data-gm="1"{{/if}} {{#each b.data as |v k|}}data-{{k}}="{{v}}" {{/each}}>{{#if b.icon}}<i class="{{b.icon}}"></i>{{/if}} {{b.label}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>

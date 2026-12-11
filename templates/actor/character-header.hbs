@@ -1,0 +1,21 @@
+<header class="ts-header">
+  <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-edit="img" data-action="editImage" height="96" width="96">
+  <div class="ident">
+    <div class="brand">TRMNL<span>.</span>ST8</div>
+    <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'TS.Name'}}" {{disabled (not editable)}}>
+    <label class="handle">{{localize "TS.Handle"}} <input type="text" name="system.handle" value="{{system.handle}}" {{disabled (not editable)}}></label>
+    <div class="tagline">
+      {{#if system.concept}}<span class="tag">{{localize (concat "TS.Concept." system.concept)}}</span>{{/if}}
+      {{#if system.profession}}<span class="tag">{{system.profession}}</span>{{/if}}
+      {{#if system.background.humanity}}<span class="tag">{{localize (concat "TS.Humanity." system.background.humanity)}}</span>{{/if}}
+      {{#if system.background.socialStatus}}<span class="tag">{{localize (concat "TS.Status." system.background.socialStatus)}}</span>{{/if}}
+      {{#if system.broken}}<span class="tag danger">{{localize "TS.Broken"}}</span>{{/if}}
+    </div>
+  </div>
+  <div class="ap hex-stat" data-tooltip="{{localize 'TS.AP.Hint'}}">
+    <span class="hex big">{{system.ap.value}}</span>
+    <label>{{localize "TS.AP.Label"}}</label>
+    {{#if editable}}<div class="mini-buttons"><a data-action="awardAP" data-n="-1"><i class="fa-solid fa-minus"></i></a><a data-action="awardAP" data-n="1"><i class="fa-solid fa-plus"></i></a></div>{{/if}}
+  </div>
+  {{#if editable}}<a class="edit-toggle {{#if editMode}}on{{/if}}" data-action="toggleEdit" data-tooltip="{{localize 'TS.EditMode'}}"><i class="fa-solid fa-pen-to-square"></i></a>{{/if}}
+</header>
