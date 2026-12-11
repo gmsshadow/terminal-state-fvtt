@@ -30,6 +30,21 @@ included.
 - **Initiative**: D10, ties to the higher Flex.
 - **NPCs** (only the skills they have are shown) and **drones/vehicles** (Maneuverability, Hull, AR, SSP and the rest).
 
+## Character creator
+
+**Create Character** at the bottom of the Actors sidebar (or the user-plus button in a character sheet's header)
+opens a guided creator that follows the rulebook's 13 steps: humanity type, the social status roll, origin, crew
+theme, name / age / appearance, concept and profession, concept ability, Pride / Problem / Purpose, relationships,
+attributes (only the key attribute can reach D12, one trade to D6), Rep / Cred / Style and lifestyle, skills
+(required skill at D10, two steps, Citizen / Ringer / Fabricant / crew adjustments), augments, starting gear and apps,
+and contacts against the Contact Pool. It checks each step and builds the character with its talents, augments, gear,
+apps and contacts.
+
+The rules maths is in the system. The book's tables (origins, names, professions, starting gear...) come from a
+content module: any active module whose `module.json` has `"flags": { "terminal-state": { "chargen": "<file>.json" } }`.
+The Terminal State: Core Compendium ships one and its items are pulled from its packs. Without it the creator still
+works with free text.
+
 ## Critical injury tables
 
 The book's tables are not included. Create world RollTables named `Crit: Leg`, `Crit: Arm`, `Crit: Torso`,

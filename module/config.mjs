@@ -41,17 +41,60 @@ export const DIFFICULTY = [
   { value: -1, key: "demanding" }, { value: -2, key: "hard" }, { value: -3, key: "formidable" }
 ];
 
-export const HUMANITY_TYPES = { fabricant: { rep: -1 }, human: { rep: 0 }, neo: { rep: 1 }, ringer: { rep: 0 } };
+/**
+ * Humanity types. roll: D8 range; rep: Rep change; status: change to the social status roll;
+ * attributeSteps / skillSteps: extra steps at creation; ageBase/ageRoll: starting age.
+ */
+export const HUMANITY_TYPES = {
+  fabricant: { rep: -1, roll: [1, 2], status: 0, attributeSteps: 1, skillSteps: -1, ageBase: 0, ageRoll: "3d6" },
+  human: { rep: 0, roll: [3, 5], status: 1, attributeSteps: 0, skillSteps: 0, ageBase: 16, ageRoll: "2d12" },
+  neo: { rep: 1, roll: [6, 6], status: 2, attributeSteps: 0, skillSteps: 0, ageBase: 17, ageRoll: "d100" },
+  ringer: { rep: 0, roll: [7, 8], status: -1, attributeSteps: -1, skillSteps: 1, ageBase: 15, ageRoll: "3d10" }
+};
+
+/** Ringer castes (D10): the attribute whose skill gets the caste step, and the bonus biomorphic. */
+export const RINGER_CASTES = {
+  security: { roll: [1, 3], attribute: "body", augment: "Empathy Switch" },
+  labor: { roll: [4, 7], attribute: "tech", augment: "Backup Organs" },
+  command: { roll: [8, 9], attribute: "cool", augment: "Beautification" },
+  operations: { roll: [10, 10], attribute: "flex", augment: "Quickened Reflexes" }
+};
 
 /** Social status: base Rep, and the Rep change in the DMZ. */
 export const SOCIAL_STATUS = {
-  exile: { rep: 3, dmz: 3 }, cop: { rep: 4, dmz: -1 }, punk: { rep: 4, dmz: 1 },
-  citizen: { rep: 5, dmz: 0 }, corp: { rep: 6, dmz: -3 }, elite: { rep: 7, dmz: -5 }
+  exile: { rep: 3, dmz: 3, roll: [-Infinity, 2] }, cop: { rep: 4, dmz: -1, roll: [3, 3] }, punk: { rep: 4, dmz: 1, roll: [4, 7] },
+  citizen: { rep: 5, dmz: 0, roll: [8, 9] }, corp: { rep: 6, dmz: -3, roll: [10, 10] }, elite: { rep: 7, dmz: -5, roll: [11, Infinity] }
 };
 
+/** Concepts: Rep change, key attribute, concept talent and the 2D10 roll range. */
 export const CONCEPTS = {
-  active: { rep: 0 }, errant: { rep: -1 }, factor: { rep: 2 }, ghost: { rep: -1 }, hacker: { rep: 0 },
-  idol: { rep: 2 }, patch: { rep: 1 }, savant: { rep: 0 }, tank: { rep: 1 }
+  active: { rep: 0, key: "flex", talent: "Bullseye", roll: [2, 4] },
+  errant: { rep: -1, key: "body", talent: "Stalwart", roll: [5, 6] },
+  factor: { rep: 2, key: "cool", talent: "Network", roll: [7, 8] },
+  ghost: { rep: -1, key: "flex", talent: "Subterfuge", roll: [9, 10] },
+  hacker: { rep: 0, key: "tech", talent: "Interface", roll: [11, 12] },
+  idol: { rep: 2, key: "cool", talent: "Fame", roll: [13, 14] },
+  patch: { rep: 1, key: "tech", talent: "Diagnose", roll: [15, 16] },
+  savant: { rep: 0, key: "tech", talent: "Focus", roll: [17, 17] },
+  tank: { rep: 1, key: "body", talent: "Tactics", roll: [18, 20] }
+};
+
+/**
+ * Character creation numbers (rulebook chapter 1). Concept abilities with a creation effect are
+ * keyed by name, since the abilities themselves are compendium content.
+ */
+export const CREATION = {
+  attributeBase: 8, attributeSteps: 2, attributeMax: 10, keyAttributeMax: 12,
+  skillBase: 6, keySkillBase: 8, requiredSkill: 10, skillSteps: 2, skillMax: 10, ringerSkillMax: 12,
+  statusDie: "1d10", humanityDie: "1d8", conceptDice: "2d10", casteDie: "1d10",
+  abilityEffects: {
+    "Denial of Service": { firewall: 2 },
+    "Mandatory Upgrade": { style: 1 },
+    "Legitimate Business": { contacts: 3 }
+  },
+  /** Social status extras that change numbers. */
+  statusEffects: { punk: { style: 1 }, citizen: { techSkill: 1 }, elite: { lifestyleStep: 1 } },
+  contactRankMax: 3
 };
 
 /** Rep bands: rating die, renown key, contact bonus, social steps, pay rate. */
@@ -90,5 +133,6 @@ export const AP_PER_ADVANCE = 5;
 
 export const TS = {
   ATTRIBUTES, SKILLS, CONDITIONS, HAZARDS, DIFFICULTY, HUMANITY_TYPES, SOCIAL_STATUS, CONCEPTS, REP_BANDS,
-  SPECS, ITEM_SIZES, AUGMENT_KINDS, TALENT_KINDS, LOCATIONS, HIT_LOCATIONS, STYLE_MAX, STYLE_SPEND_MAX, AP_PER_ADVANCE
+  SPECS, ITEM_SIZES, AUGMENT_KINDS, TALENT_KINDS, LOCATIONS, HIT_LOCATIONS, STYLE_MAX, STYLE_SPEND_MAX, AP_PER_ADVANCE,
+  RINGER_CASTES, CREATION
 };

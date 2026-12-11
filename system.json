@@ -2,7 +2,7 @@
   "id": "terminal-state",
   "title": "Terminal State (TRMNL.ST8)",
   "description": "An unofficial Foundry VTT system for Terminal State, a cyberpunk Year Zero Engine game. Step-dice rolls with pushing, Pride, Style and the Referee's Edge, plus augments, apps, contacts, drones and vehicles.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
