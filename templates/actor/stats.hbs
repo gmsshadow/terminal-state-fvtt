@@ -1,0 +1,44 @@
+<section class="tab ts-tab {{tab.cssClass}}" data-group="primary" data-tab="stats">
+  {{> ts.attributes}}
+  <div class="drive-row" data-skill="drive">
+    <span class="label">{{localize "TS.Skill.drive"}}</span>
+    {{#if editMode}}<select name="system.skills.drive.value">{{{tsOptions dieOptions drive.value "value" "label"}}}</select>{{else}}<span class="hex small">{{drive.die}}</span>{{/if}}
+    {{#if advance}}<a class="adv" data-action="advanceSkill"><i class="fa-solid fa-circle-up"></i></a>{{/if}}
+    <span class="hint">{{localize "TS.Skill.driveHint"}}</span>
+  </div>
+  {{> ts.tracks}}
+  <div class="ts-text3">
+    <label>{{localize "TS.Crits"}}<textarea name="system.crits" rows="2" {{disabled (not editable)}}>{{system.crits}}</textarea></label>
+    <label>{{localize "TS.Trauma"}}<textarea name="system.trauma" rows="2" {{disabled (not editable)}}>{{system.trauma}}</textarea></label>
+    <label>{{localize "TS.Glitches"}}<textarea name="system.glitches" rows="2" {{disabled (not editable)}}>{{system.glitches}}</textarea></label>
+  </div>
+
+  <section class="ts-economy">
+    <div class="rep">
+      <h4>{{localize "TS.Rep.Label"}}</h4>
+      <div class="hexes">
+        {{#if editMode}}<input class="rep-input" type="number" name="system.rep.value" value="{{system.rep.value}}" min="0">{{else}}<span class="hex big">{{system.rep.value}}</span>{{/if}}
+        <span class="hex-stat"><span class="hex small">{{rep.ratingDie}}</span><label>{{localize "TS.Rep.Rating"}}</label></span>
+        <span class="hex-stat"><span class="hex small">{{rep.dmz}}</span><label>{{localize "TS.Rep.DMZ"}}</label></span>
+      </div>
+      <p class="hint">{{rep.renownLabel}} · {{localize "TS.Rep.Social"}} {{rep.social}} · {{localize "TS.Rep.ContactBonus"}} {{rep.contactBonus}}{{#if rep.pay}} · {{localize "TS.Rep.Pay"}} ×{{rep.pay}}{{/if}}</p>
+      {{#if editMode}}<p class="hint">{{localize "TS.Rep.Suggested"}}: {{rep.suggested}} <a data-action="useStartingRep">{{localize "TS.Rep.Use"}}</a></p>{{/if}}
+    </div>
+    <div class="cred">
+      <h4>{{localize "TS.Cred.Label"}}</h4>
+      <div class="hexes">
+        {{#if editMode}}<select name="system.cred.value">{{{tsOptions dieOptions system.cred.value "value" "label"}}}</select>
+        {{else}}<a class="hex big" data-action="creditCheck" data-tooltip="{{localize 'TS.Cred.Check'}}">{{cred.die}}</a>{{/if}}
+        <div class="boxes" data-tooltip="{{localize 'TS.Cred.ChecksHint'}}">{{#each creditBoxes as |b|}}<span class="hex tiny {{#if b.filled}}filled{{/if}}"></span>{{/each}}</div>
+      </div>
+      <p class="hint">{{localize "TS.Cred.Start"}} {{cred.startDie}} · {{localize "TS.Cred.ChecksLeft"}} {{cred.checksLeft}}/{{cred.checksMax}}</p>
+      {{#if editable}}<p><a data-action="creditCheck"><i class="fa-solid fa-dice"></i> {{localize "TS.Cred.Check"}}</a> · <a data-action="extendCredit" data-tooltip="{{localize 'TS.Cred.ExtendHint'}}"><i class="fa-solid fa-hand-holding-dollar"></i> {{localize "TS.Cred.Extend"}}</a></p>{{/if}}
+    </div>
+    <div class="style">
+      <h4>{{localize "TS.Style.Label"}}</h4>
+      <div class="boxes">{{#each styleBoxes as |b|}}<a class="hex small {{#if b.filled}}filled{{/if}}" data-action="setStyle" data-value="{{b.n}}"></a>{{/each}}</div>
+      <p class="hint">{{system.style.value}}/{{system.style.max}} · {{localize "TS.Style.Start"}}
+        {{#if editMode}}<input class="short" type="number" name="system.style.start" value="{{system.style.start}}" min="0" max="10">{{else}}{{system.style.start}}{{/if}}</p>
+    </div>
+  </section>
+</section>

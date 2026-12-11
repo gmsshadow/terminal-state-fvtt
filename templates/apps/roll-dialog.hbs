@@ -1,0 +1,65 @@
+<div class="roll-dialog-body">
+  <div class="dice-preview">
+    {{#each dice as |d|}}<span class="die src-{{d.source}}" data-tooltip="{{d.source}}">D{{d.size}}</span>{{/each}}
+  </div>
+  {{#if noDice}}<p class="hint warn">{{localize "TS.Roll.NoDiceHint"}}</p>{{/if}}
+  {{#if bonusStyle}}<p class="hint">{{localize "TS.Roll.OverStepHint" n=bonusStyle}}</p>{{/if}}
+  {{#if conditioned}}<p class="hint warn">{{conditionName}}: {{localize "TS.Roll.ConditionHint"}}</p>{{/if}}
+
+  <div class="form-row two">
+    <label>{{localize "TS.Roll.Skill"}}
+      <select name="skillKey">{{#each skills as |s|}}<option value="{{s.key}}" {{#if s.selected}}selected{{/if}}>{{s.label}}{{#if s.die}} (D{{s.die}}){{/if}}</option>{{/each}}</select>
+    </label>
+    <label>{{localize "TS.Roll.Attribute"}}
+      <select name="attributeKey">{{#each attributes as |a|}}<option value="{{a.key}}" {{#if a.selected}}selected{{/if}}>{{a.label}} (D{{a.die}})</option>{{/each}}</select>
+    </label>
+  </div>
+  {{#if isDrive}}
+  <label class="form-row">{{localize "TS.Ride.Which"}}
+    <select name="ride"><option value="vehicle" {{#if (eq draft.ride "vehicle")}}selected{{/if}}>{{localize "TS.Ride.vehicle"}}</option><option value="drone" {{#if (eq draft.ride "drone")}}selected{{/if}}>{{localize "TS.Ride.drone"}}</option></select>
+  </label>
+  {{/if}}
+  {{#if weapon}}<p class="hint"><i class="fa-solid fa-crosshairs"></i> {{weapon.name}} · {{localize "TS.Weapon.AccRel"}} D{{weapon.system.accuracy}}{{#if (eq weapon.system.spec "rare")}} ×2{{/if}}</p>{{/if}}
+
+  <div class="form-row two">
+    <label>{{localize "TS.Roll.Difficulty"}}
+      <select name="difficulty">{{#each difficulty as |o|}}<option value="{{o.value}}" {{#if o.selected}}selected{{/if}}>{{o.label}} ({{numberFormat o.value sign=true}})</option>{{/each}}</select>
+    </label>
+    <label>{{localize "TS.Roll.Modifier"}}
+      <input type="number" name="modifier" value="{{draft.modifier}}" min="-6" max="6" step="1">
+    </label>
+  </div>
+
+  {{#if gear.length}}
+  <fieldset class="sources">
+    <legend>{{localize "TS.Roll.Gear"}}</legend>
+    {{#each gear as |g|}}
+    <label class="source {{#unless g.fits}}dim{{/unless}} {{#if g.broken}}broken{{/if}}">
+      <input type="checkbox" data-gear="{{g.id}}" {{checked g.checked}} {{disabled g.broken}}>
+      <span class="s-label">{{g.name}}</span><span class="s-steps">{{g.die}}</span>
+    </label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
+  <div class="form-row two">
+    {{#if style}}
+    <label>{{localize "TS.Roll.SpendStyle"}} ({{style.have}})
+      <input type="number" name="style" value="{{draft.style}}" min="0" max="{{style.max}}" step="1" {{disabled (not style.max)}}>
+    </label>
+    {{/if}}
+    <label>{{localize "TS.Roll.Help"}}
+      <input type="number" name="help" value="{{draft.help}}" min="0" max="12" step="1">
+    </label>
+  </div>
+  {{#if draft.style}}<p class="hint">{{localize "TS.Roll.StyleNoPush"}}</p>{{/if}}
+
+  <div class="form-row checks">
+    {{#if datalinkDie}}<label><input type="checkbox" name="datalink" {{checked draft.datalink}}> {{localize "TS.Roll.Datalink"}} (D{{datalinkDie}})</label>{{/if}}
+    <label><input type="checkbox" name="passive" {{checked draft.passive}}> {{localize "TS.Roll.Passive"}}</label>
+  </div>
+
+  <footer class="form-footer">
+    <button type="submit" class="pill accent"><i class="fa-solid fa-dice-d10"></i> {{localize "TS.Roll.Roll"}}</button>
+  </footer>
+</div>

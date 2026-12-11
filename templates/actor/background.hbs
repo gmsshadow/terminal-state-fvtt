@@ -1,0 +1,78 @@
+<section class="tab ts-tab {{tab.cssClass}}" data-group="primary" data-tab="background">
+  <section class="ts-grid">
+    <fieldset>
+      <legend>{{localize "TS.Section.Background"}}</legend>
+      <label>{{localize "TS.HumanityType"}} <select name="system.background.humanity" {{disabled (not editable)}}>{{{tsOptions humanityOptions system.background.humanity}}}</select></label>
+      <label>{{localize "TS.SocialStatus"}} <select name="system.background.socialStatus" {{disabled (not editable)}}>{{{tsOptions statusOptions system.background.socialStatus}}}</select></label>
+      <label>{{localize "TS.Origin"}} <input type="text" name="system.background.origin" value="{{system.background.origin}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.CorpAuthority"}} <input type="text" name="system.background.corpAuthority" value="{{system.background.corpAuthority}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.CrewTheme"}} <input type="text" name="system.background.crewTheme" value="{{system.background.crewTheme}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.Lifestyle"}} <input type="text" name="system.background.lifestyle" value="{{system.background.lifestyle}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.DressCode"}} <input type="text" name="system.background.dressCode" value="{{system.background.dressCode}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.Accommodations"}} <input type="text" name="system.background.accommodations" value="{{system.background.accommodations}}" {{disabled (not editable)}}></label>
+    </fieldset>
+    <fieldset>
+      <legend>{{localize "TS.Section.Concept"}}</legend>
+      <label>{{localize "TS.ConceptLabel"}} <select name="system.concept" {{disabled (not editable)}}>{{{tsOptions conceptOptions system.concept}}}</select></label>
+      <label>{{localize "TS.Profession"}} <input type="text" name="system.profession" value="{{system.profession}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.Pride.Label"}} <input type="text" name="system.pride.text" value="{{system.pride.text}}" {{disabled (not editable)}}></label>
+      <div class="checks">
+        <label><input type="checkbox" name="system.pride.used" {{checked system.pride.used}} {{disabled (not editable)}}> {{localize "TS.Pride.Used"}}</label>
+        <label><input type="checkbox" name="system.pride.lost" {{checked system.pride.lost}} {{disabled (not editable)}}> {{localize "TS.Pride.Lost"}}</label>
+      </div>
+      <label>{{localize "TS.Problem"}} <input type="text" name="system.problem" value="{{system.problem}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.Purpose"}} <input type="text" name="system.purpose" value="{{system.purpose}}" {{disabled (not editable)}}></label>
+    </fieldset>
+  </section>
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Relationships"}}</h3>
+    <table class="relationships">
+      <thead><tr><th>{{localize "TS.Rel.PC"}}</th><th>{{localize "TS.Rel.Relationship"}}</th><th>{{localize "TS.Rel.Ally"}}</th><th>{{localize "TS.Rel.Rival"}}</th></tr></thead>
+      <tbody>
+      {{#each system.relationships as |r i|}}
+      <tr>
+        <td><input type="text" name="system.relationships.{{i}}.pc" value="{{r.pc}}" {{disabled (not @root.editable)}}></td>
+        <td><input type="text" name="system.relationships.{{i}}.relationship" value="{{r.relationship}}" {{disabled (not @root.editable)}}></td>
+        <td><input type="checkbox" name="system.relationships.{{i}}.ally" {{checked r.ally}} {{disabled (not @root.editable)}}></td>
+        <td><input type="checkbox" name="system.relationships.{{i}}.rival" {{checked r.rival}} {{disabled (not @root.editable)}}></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ts-grid">
+    <fieldset>
+      <legend>{{localize "TS.Section.Appearance"}}</legend>
+      <div class="grid2">
+        <label>{{localize "TS.Look.Hair"}} <input type="text" name="system.appearance.hair" value="{{system.appearance.hair}}" {{disabled (not editable)}}></label>
+        <label>{{localize "TS.Look.Age"}} <input type="text" name="system.appearance.age" value="{{system.appearance.age}}" {{disabled (not editable)}}></label>
+        <label>{{localize "TS.Look.Face"}} <input type="text" name="system.appearance.face" value="{{system.appearance.face}}" {{disabled (not editable)}}></label>
+        <label>{{localize "TS.Look.Height"}} <input type="text" name="system.appearance.height" value="{{system.appearance.height}}" {{disabled (not editable)}}></label>
+        <label>{{localize "TS.Look.Clothes"}} <input type="text" name="system.appearance.clothes" value="{{system.appearance.clothes}}" {{disabled (not editable)}}></label>
+        <label>{{localize "TS.Look.Weight"}} <input type="text" name="system.appearance.weight" value="{{system.appearance.weight}}" {{disabled (not editable)}}></label>
+      </div>
+      <label>{{localize "TS.Look.Affectation"}} <input type="text" name="system.appearance.affectation" value="{{system.appearance.affectation}}" {{disabled (not editable)}}></label>
+      <label>{{localize "TS.Look.Description"}} <textarea name="system.appearance.description" rows="2" {{disabled (not editable)}}>{{system.appearance.description}}</textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>{{localize "TS.Section.Hazards"}}</legend>
+      <div class="radiation"><span class="label">{{localize "TS.Hazard.radiation"}}</span>
+        <span class="boxes">{{#each radiationBoxes as |b|}}<a class="hex tiny {{#if b.filled}}filled{{/if}}" data-action="setRadiation" data-value="{{b.n}}"></a>{{/each}}</span></div>
+      <div class="hazards">{{#each hazards as |h|}}<a class="cond {{#if h.active}}on{{/if}}" data-action="toggleHazard" data-key="{{h.key}}"><span class="hex tiny"></span>{{h.label}}</a>{{/each}}</div>
+      <legend class="sub">{{localize "TS.Section.Addiction"}}</legend>
+      <label>{{localize "TS.Addiction.Drug"}} <input type="text" name="system.addiction.drug" value="{{system.addiction.drug}}" {{disabled (not editable)}}></label>
+      <div class="radiation"><span class="label">{{localize "TS.Addiction.Dependency"}}</span>
+        <span class="boxes">{{#each dependencyBoxes as |b|}}<a class="hex tiny {{#if b.filled}}filled{{/if}}" data-action="setDependency" data-value="{{b.n}}"></a>{{/each}}</span></div>
+      <label class="checks"><input type="checkbox" name="system.addiction.overdose" {{checked system.addiction.overdose}} {{disabled (not editable)}}> {{localize "TS.Addiction.Overdose"}}</label>
+    </fieldset>
+  </section>
+
+  <section class="ts-prose">
+    <h3>{{localize "TS.Biography"}}</h3>
+    <prose-mirror name="system.biography" value="{{system.biography}}" {{#unless editable}}disabled{{/unless}}>{{{biographyHTML}}}</prose-mirror>
+    <h3>{{localize "TS.Notes"}}</h3>
+    <prose-mirror name="system.notes" value="{{system.notes}}" {{#unless editable}}disabled{{/unless}}>{{{notesHTML}}}</prose-mirror>
+  </section>
+</section>

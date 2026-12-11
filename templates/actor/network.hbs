@@ -1,0 +1,70 @@
+<section class="tab ts-tab {{tab.cssClass}}" data-group="primary" data-tab="network">
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Talents"}}
+      {{#if advance}}<a class="add" data-action="advanceConcept" data-tooltip="{{localize 'TS.AP.ConceptHint'}}"><i class="fa-solid fa-circle-up"></i> {{localize "TS.AP.ConceptAbility"}}</a>{{/if}}
+      {{#if editable}}<a class="add" data-action="itemCreate" data-type="talent"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <ul class="rows">
+      {{#each talents as |t|}}
+      <li data-item-id="{{t.id}}">
+        <a class="grow" data-action="itemUse">{{t.name}}</a><span class="tag">{{t.kind}}</span>
+        {{#if t.boost}}<span class="effects" data-tooltip="{{localize 'TS.Talent.Boost'}}"><i class="fa-solid fa-star"></i> {{t.boost}}</span>{{/if}}
+        <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "TS.None"}}</li>{{/each}}
+    </ul>
+    <label class="wide">{{localize "TS.Abilities"}} <input type="text" name="system.abilities" value="{{system.abilities}}" {{disabled (not editable)}}></label>
+  </section>
+
+  <section class="ts-list">
+    <h3>{{localize "TS.Section.Contacts"}}
+      <span class="hex-stat inline" data-tooltip="{{localize 'TS.ContactPoolHint'}}"><span class="hex small">{{system.contactPool}}</span> {{localize "TS.CP"}}</span>
+      {{#if editMode}}<label class="inline">{{localize "TS.ContactBonusExtra"}} <input class="short" type="number" name="system.contactBonus" value="{{system.contactBonus}}"></label>{{/if}}
+      {{#if editable}}<a class="add" data-action="itemCreate" data-type="contact"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <table>
+      <thead><tr><th></th><th>{{localize "TS.Contact.Rank"}}</th><th>{{localize "TS.Contact.Favor"}}</th><th>{{localize "TS.Contact.Debt"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each contacts as |c|}}
+      <tr data-item-id="{{c.id}}">
+        <td class="name"><a data-action="itemUse">{{c.name}}</a>{{#if c.role}} <span class="hint">{{c.role}}</span>{{/if}}</td>
+        <td><span class="hex small">{{c.rank}}</span></td><td><span class="hex small">{{c.favor}}</span></td><td><span class="hex small">{{c.debt}}</span></td>
+        <td class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+      </tr>
+      {{else}}<tr><td colspan="5" class="empty">{{localize "TS.None"}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ts-rides">
+    {{#each rides as |r|}}
+    <div class="ride {{#if r.wrecked}}broken{{/if}}" data-ride="{{r.key}}">
+      <h3>{{r.label}} <a class="add" data-action="rollDrive"><i class="fa-solid fa-car-side"></i> {{localize "TS.Skill.drive"}}</a></h3>
+      <div class="grid2">
+        <label>{{localize "TS.Name"}} <input type="text" name="system.{{r.key}}.name" value="{{r.name}}" {{disabled (not @root.editable)}}></label>
+        <label>{{localize "TS.Ride.Type"}} <input type="text" name="system.{{r.key}}.type" value="{{r.type}}" {{disabled (not @root.editable)}}></label>
+        {{#unless r.isVehicle}}<label>{{localize "TS.Ride.Skill"}} <input type="text" name="system.{{r.key}}.skill" value="{{r.skill}}" {{disabled (not @root.editable)}}></label>{{/unless}}
+        <label>{{localize "TS.Ride.Upgrades"}} <input type="text" name="system.{{r.key}}.upgrades" value="{{r.upgrades}}" {{disabled (not @root.editable)}}></label>
+      </div>
+      <div class="ride-stats">
+        <label class="hex-stat">{{localize "TS.Vehicle.MNVR"}}<select name="system.{{r.key}}.maneuverability" {{disabled (not @root.editable)}}>{{{tsOptions @root.dieOptions r.maneuverability "value" "label"}}}</select></label>
+        <label class="hex-stat">{{localize "TS.Vehicle.Hull"}}
+          <span class="pair"><a data-action="rideHull" data-delta="-1">−</a><input class="short" type="number" name="system.{{r.key}}.hull" value="{{r.hull}}"> / <input class="short" type="number" name="system.{{r.key}}.hullMax" value="{{r.hullMax}}" {{disabled (not @root.editMode)}}><a data-action="rideHull" data-delta="1">+</a></span>
+        </label>
+        <label class="hex-stat">{{localize "TS.Vehicle.AR"}}<select name="system.{{r.key}}.armor" {{disabled (not @root.editable)}}>{{{tsOptions @root.dieOptions r.armor "value" "label"}}}</select></label>
+        <label class="hex-stat">{{localize "TS.Vehicle.SSP"}}<input class="short" type="number" name="system.{{r.key}}.ssp" value="{{r.ssp}}" {{disabled (not @root.editable)}}></label>
+        <label class="hex-stat">{{localize "TS.Vehicle.Speed"}}<input class="short" type="number" name="system.{{r.key}}.speed" value="{{r.speed}}" {{disabled (not @root.editable)}}></label>
+        {{#if r.isVehicle}}
+        <label class="hex-stat">{{localize "TS.Vehicle.Fuel"}}<input class="short" type="number" name="system.{{r.key}}.fuel" value="{{r.fuel}}" {{disabled (not @root.editable)}}></label>
+        <label class="hex-stat">{{localize "TS.Vehicle.Size"}}<input class="short" type="text" name="system.{{r.key}}.size" value="{{r.size}}" {{disabled (not @root.editable)}}></label>
+        <label class="hex-stat">{{localize "TS.CC"}}<input class="short" type="number" name="system.{{r.key}}.cc" value="{{r.cc}}" {{disabled (not @root.editable)}}></label>
+        {{else}}
+        <label class="hex-stat">{{localize "TS.Vehicle.Range"}}<input class="short" type="text" name="system.{{r.key}}.range" value="{{r.range}}" {{disabled (not @root.editable)}}></label>
+        {{/if}}
+        <label class="hex-stat">{{localize "TS.Vehicle.Wrecked"}}<input type="checkbox" name="system.{{r.key}}.wrecked" {{checked r.wrecked}} {{disabled (not @root.editable)}}></label>
+      </div>
+      {{#if r.isVehicle}}<label class="wide">{{localize "TS.Vehicle.Cargo"}} <input type="text" name="system.{{r.key}}.cargo" value="{{r.cargo}}" {{disabled (not @root.editable)}}></label>{{/if}}
+    </div>
+    {{/each}}
+  </section>
+</section>

@@ -1,0 +1,14 @@
+<div class="edge-body">
+  <div class="edge-value"><span class="hex big">{{edge}}</span></div>
+  {{#if isGM}}
+  <div class="edge-buttons">
+    <button type="button" data-action="edge" data-delta="-1"><i class="fa-solid fa-minus"></i></button>
+    <button type="button" data-action="edge" data-delta="1"><i class="fa-solid fa-plus"></i></button>
+  </div>
+  <div class="edge-buttons">
+    <button type="button" data-action="newSession"><i class="fa-solid fa-rotate"></i> {{localize "TS.Edge.NewSession"}}</button>
+    <button type="button" data-action="newScenario"><i class="fa-solid fa-flag-checkered"></i> {{localize "TS.Edge.NewScenario"}}</button>
+  </div>
+  {{/if}}
+  <p class="hint">{{localize "TS.Edge.Hint"}}</p>
+</div>

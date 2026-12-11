@@ -1,0 +1,15 @@
+{
+  "name": "terminal-state-fvtt",
+  "version": "0.1.0",
+  "description": "Terminal State (Year Zero Engine) game system for Foundry VTT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint:syntax": "node tools/check-syntax.mjs"
+  },
+  "devDependencies": {
+    "handlebars": "^4.7.8"
+  },
+  "license": "MIT"
+}

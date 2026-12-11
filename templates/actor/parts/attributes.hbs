@@ -1,0 +1,29 @@
+<section class="ts-attributes">
+  {{#each attributes as |a|}}
+  <div class="attr-block" data-attribute="{{a.key}}">
+    <div class="attr-head">
+      <a class="attr-name" data-action="rollAttribute" data-key="{{a.key}}" data-tooltip="{{localize 'TS.Roll.Attribute'}}">{{a.label}}</a>
+      <span class="hex big {{#if a.stepped}}stepped{{/if}}" data-tooltip="{{#if a.stepped}}{{a.condition.label}}: {{a.maxDie}} → {{a.die}}{{/if}}">{{a.die}}</span>
+      <a class="cond {{#if a.condition.active}}on{{/if}}" data-action="toggleCondition" data-key="{{a.condition.key}}"><span class="hex tiny"></span>{{a.condition.label}}</a>
+    </div>
+    <div class="attr-max">
+      <label>{{localize "TS.Max"}}</label>
+      {{#if @root.editMode}}
+      <select name="system.attributes.{{a.key}}.max">{{{tsOptions @root.attributeDieOptions a.max "value" "label"}}}</select>
+      {{else}}<span class="hex small">{{a.maxDie}}</span>{{/if}}
+      {{#if @root.advance}}<a class="adv" data-action="advanceAttribute" data-tooltip="{{localize 'TS.AP.AdvanceAttribute'}}"><i class="fa-solid fa-circle-up"></i></a>{{/if}}
+    </div>
+    <ul class="skills">
+      {{#each a.shownSkills as |s|}}
+      <li data-skill="{{s.key}}">
+        {{#if @root.editMode}}
+        <select name="system.skills.{{s.key}}.value">{{{tsOptions @root.dieOptions s.value "value" "label"}}}</select>
+        {{else}}<span class="hex small">{{s.die}}</span>{{/if}}
+        <a class="skill-name" data-action="rollSkill" data-key="{{s.key}}">{{s.label}}</a>
+        {{#if @root.advance}}<a class="adv" data-action="advanceSkill" data-tooltip="{{localize 'TS.AP.AdvanceSkill'}}"><i class="fa-solid fa-circle-up"></i></a>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/each}}
+</section>

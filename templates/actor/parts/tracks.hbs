@@ -1,0 +1,17 @@
+<section class="ts-tracks">
+  {{#each tracks as |t|}}
+  <div class="track {{#if t.broken}}broken{{/if}}" data-track="{{t.key}}">
+    <div class="track-head">
+      <span class="hex big">{{t.value}}</span>
+      <div>
+        <h4>{{t.label}}</h4>
+        <span class="hint">{{t.harm}}: {{t.damage}} · {{localize "TS.Max"}} {{t.max}}</span>
+      </div>
+    </div>
+    <div class="boxes">
+      {{#each t.boxes as |b|}}<a class="hex tiny {{#if b.filled}}filled{{/if}}" data-action="setTrack" data-value="{{b.n}}"></a>{{/each}}
+    </div>
+    {{#if @root.editMode}}<label class="bonus">{{localize "TS.TrackBonus"}} <input type="number" name="system.{{t.key}}.bonus" value="{{t.bonus}}"></label>{{/if}}
+  </div>
+  {{/each}}
+</section>
