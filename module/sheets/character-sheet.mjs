@@ -2,6 +2,7 @@ import { TEMPLATES, HUMANITY_TYPES, SOCIAL_STATUS, CONCEPTS, HAZARDS, SPECS, AP_
 import { TSActorSheet, dieLabel } from "./base-actor-sheet.mjs";
 import { creditCheck, rollCheck } from "../dice/rolls.mjs";
 import { stepUp, attributeAdvanceCost, conceptAdvanceCost } from "../dice/math.mjs";
+import { openCharacterCreator } from "../apps/character-creator.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -22,9 +23,20 @@ export class CharacterSheet extends TSActorSheet {
       toggleHazard: CharacterSheet.#onToggleHazard,
       rideHull: CharacterSheet.#onRideHull,
       rollDrive: CharacterSheet.#onRollDrive,
-      useStartingRep: CharacterSheet.#onUseStartingRep
+      useStartingRep: CharacterSheet.#onUseStartingRep,
+      openCreator: CharacterSheet.#onOpenCreator
     }
   };
+
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    if (this.isEditable) controls.unshift({ icon: "fa-solid fa-user-plus", label: "TS.Create.OpenSheet", action: "openCreator" });
+    return controls;
+  }
+
+  static #onOpenCreator() {
+    return openCharacterCreator(this.actor);
+  }
 
   static PARTS = {
     header: { template: `${TEMPLATES}/actor/character-header.hbs` },

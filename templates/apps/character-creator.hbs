@@ -1,0 +1,364 @@
+<div class="ts-create-body">
+  <nav class="ts-create-nav">
+    {{#each steps as |st|}}
+    <button type="button" class="step {{#if st.active}}active{{/if}} {{#if st.done}}done{{/if}} {{#if st.bad}}bad{{/if}}" data-action="goto" data-step="{{st.i}}">
+      <span class="n">{{tsInc st.i}}</span> {{st.label}}
+    </button>
+    {{/each}}
+  </nav>
+
+  <section class="ts-create-step">
+    {{#unless hasData}}
+    <p class="hint warn"><i class="fa-solid fa-circle-info"></i> {{localize "TS.Create.NoData"}}</p>
+    {{/unless}}
+
+    {{!-- ============ 1-4: humanity, status, origin, crew ============ --}}
+    {{#if (eq step "background")}}
+    <h3>{{localize "TS.HumanityType"}} <a class="roll" data-action="roll" data-roll="humanity" data-label="{{localize "TS.HumanityType"}}"><i class="fa-solid fa-dice"></i> D8</a></h3>
+    <div class="row">
+      <select name="humanity"><option value="">—</option>{{tsOptions humanityOptions s.humanity}}</select>
+      {{#if rolls.humanity}}<span class="rolled">{{localize "TS.Create.Rolled"}} {{rolls.humanity}}</span>{{/if}}
+    </div>
+    {{#if humanityInfo}}<p class="hint">{{humanityInfo}}</p>{{/if}}
+    {{#if (eq s.humanity "ringer")}}
+    <label class="row">{{localize "TS.Create.CasteLabel"}}
+      <select name="caste"><option value="">—</option>{{tsOptions casteOptions s.caste}}</select>
+      <a class="roll" data-action="roll" data-roll="caste" data-label="{{localize "TS.Create.CasteLabel"}}"><i class="fa-solid fa-dice"></i> D10</a>
+    </label>
+    {{#if casteInfo}}<p class="hint">{{casteInfo}}</p>{{/if}}
+    {{/if}}
+    {{#if (eq s.humanity "neo")}}
+    <label class="row">{{localize "TS.Create.NeoConversion"}}
+      {{#if neoOptions.length}}
+      <select name="neoConversion"><option value="">—</option>{{tsOptions neoOptions s.neoConversion "name" "name"}}</select>
+      <a class="roll" data-action="roll" data-roll="neo" data-label="{{localize "TS.Create.NeoConversion"}}"><i class="fa-solid fa-dice"></i> D6</a>
+      {{else}}<input type="text" name="neoConversion" value="{{s.neoConversion}}">{{/if}}
+    </label>
+    {{/if}}
+
+    <h3>{{localize "TS.SocialStatus"}}
+      {{#unless s.statusRoll}}<a class="roll" data-action="roll" data-roll="status"><i class="fa-solid fa-dice"></i> D10</a>{{/unless}}
+    </h3>
+    <p class="hint">{{localize "TS.Create.StatusHint"}}</p>
+    {{#if s.statusRoll}}
+    <div class="row">
+      <span class="rolled">{{localize "TS.Create.StatusRolled" roll=s.statusRoll change=statusChange}}</span>
+      <strong class="big">{{localize (concat "TS.Status." s.status)}}</strong>
+      {{#if canDowngrade}}<label class="check"><input type="checkbox" name="downgraded" {{#if s.downgraded}}checked{{/if}}> {{localize "TS.Create.Downgrade"}}</label>{{/if}}
+    </div>
+    {{#if statusInfo}}<p class="hint">{{statusInfo}}</p>{{/if}}
+    {{/if}}
+
+    <h3>{{localize "TS.Origin"}} {{#if origins.length}}<a class="roll" data-action="roll" data-roll="origin" data-label="{{localize "TS.Origin"}}"><i class="fa-solid fa-dice"></i> D66</a>{{/if}}</h3>
+    <div class="grid2">
+      <label>{{localize "TS.Origin"}}
+        {{#if origins.length}}
+        <select name="origin"><option value="">—</option>
+          {{#each origins as |row|}}<optgroup label="{{row.roll}}">{{#each row.options as |o|}}<option value="{{o.name}}" {{#if o.selected}}selected{{/if}}>{{o.name}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+        {{else}}<input type="text" name="origin" value="{{s.origin}}">{{/if}}
+      </label>
+      <label>{{localize "TS.CorpAuthority"}}<input type="text" name="corpAuthority" value="{{s.corpAuthority}}"></label>
+    </div>
+
+    <h3>{{localize "TS.CrewTheme"}} <span class="opt">({{localize "TS.Create.Optional"}})</span>
+      {{#if crewOptions.length}}<a class="roll" data-action="roll" data-roll="crew" data-label="{{localize "TS.CrewTheme"}}"><i class="fa-solid fa-dice"></i> D12</a>{{/if}}</h3>
+    {{#if crewOptions.length}}
+    <select name="crewTheme"><option value="">{{localize "TS.None"}}</option>
+      {{#each crewOptions as |c|}}<option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>{{/each}}
+    </select>
+    {{#if crew}}<p class="hint"><em>{{crew.description}}</em> <strong>{{localize "TS.Create.Bonus"}}:</strong> {{crew.bonus}}</p>{{/if}}
+    {{else}}<p class="hint">{{localize "TS.Create.NoCrewData"}}</p>{{/if}}
+    {{/if}}
+
+    {{!-- ============ 5: name, age, appearance ============ --}}
+    {{#if (eq step "identity")}}
+    <h3>{{localize "TS.Create.NameHandle"}}</h3>
+    <div class="grid2">
+      <label>{{localize "TS.Name"}}
+        <span class="row"><input type="text" name="name" value="{{s.name}}">
+        {{#if data.names}}<a class="roll" data-action="roll" data-roll="name" data-label="{{localize "TS.Name"}}" title="{{localize "TS.Create.RollName"}}"><i class="fa-solid fa-dice"></i></a>
+        <a class="roll" data-action="roll" data-roll="name" data-column="general" data-label="{{localize "TS.Name"}}" title="{{localize "TS.Create.RollGeneral"}}"><i class="fa-solid fa-dice-d20"></i></a>{{/if}}</span>
+      </label>
+      <label>{{localize "TS.Handle"}}<input type="text" name="handle" value="{{s.handle}}"></label>
+      <label>{{localize "TS.Look.Age"}}
+        <span class="row"><input type="text" name="age" value="{{s.age}}"><a class="roll" data-action="roll" data-roll="age" data-label="{{localize "TS.Look.Age"}}"><i class="fa-solid fa-dice"></i></a></span>
+      </label>
+      {{#if (eq s.humanity "neo")}}<label>{{localize "TS.Create.ApparentAge"}}<input type="text" name="apparentAge" value="{{s.apparentAge}}"></label>{{/if}}
+    </div>
+    {{#if ageHint}}<p class="hint">{{ageHint}}</p>{{/if}}
+
+    <h3>{{localize "TS.Create.Appearance"}}</h3>
+    {{#if isFab}}
+    <label>{{localize "TS.Create.Chassis"}}
+      <span class="row"><input type="text" name="appearance.chassis" value="{{s.appearance.chassis}}" list="ts-create-chassis">
+      {{#if chassisList.length}}<a class="roll" data-action="roll" data-roll="chassis" data-label="{{localize "TS.Create.Chassis"}}"><i class="fa-solid fa-dice"></i> D12</a>{{/if}}</span>
+    </label>
+    <datalist id="ts-create-chassis">{{#each chassisList as |c|}}<option value="{{c}}"></option>{{/each}}</datalist>
+    {{/if}}
+    <div class="grid2">
+      {{#each appearance as |a|}}
+      <label>{{a.label}}
+        <span class="row"><input type="text" name="appearance.{{a.key}}" value="{{a.value}}" list="ts-create-{{a.key}}">
+        {{#if a.list.length}}<a class="roll" data-action="roll" data-roll="{{a.key}}" data-label="{{a.label}}"><i class="fa-solid fa-dice"></i> D10</a>{{/if}}</span>
+        <datalist id="ts-create-{{a.key}}">{{#each a.list as |o|}}<option value="{{o}}"></option>{{/each}}</datalist>
+      </label>
+      {{/each}}
+    </div>
+    <label>{{localize "TS.Create.Description"}}<textarea name="appearance.description" rows="2">{{s.appearance.description}}</textarea></label>
+    {{/if}}
+
+    {{!-- ============ 6-8: concept, profession, PPP, relationships ============ --}}
+    {{#if (eq step "concept")}}
+    <h3>{{localize "TS.ConceptLabel"}} <a class="roll" data-action="roll" data-roll="concept" data-label="{{localize "TS.ConceptLabel"}}"><i class="fa-solid fa-dice"></i> 2D10</a></h3>
+    <div class="row">
+      <select name="concept"><option value="">—</option>{{tsOptions conceptOptions s.concept}}</select>
+      {{#if rolls.concept}}<span class="rolled">{{localize "TS.Create.Rolled"}} {{rolls.concept}}</span>{{/if}}
+    </div>
+    {{#if conceptInfo}}<p class="hint">{{conceptInfo}}</p>{{/if}}
+
+    {{#if s.concept}}
+    <h3>{{localize "TS.Profession"}}</h3>
+    {{#if professions.length}}
+    <div class="cards">
+      {{#each professions as |p|}}
+      <label class="card {{#if p.selected}}on{{/if}}">
+        <input type="radio" name="profession" value="{{p.name}}" {{#if p.selected}}checked{{/if}}>
+        <strong>{{p.name}}</strong>
+        <span class="small">{{p.description}}</span>
+        <span class="small"><b>{{localize "TS.Create.ProfTalent"}}:</b> {{p.talent}}</span>
+        <span class="small"><b>{{localize "TS.Create.Skills"}}:</b> {{p.skillsText}} ({{localize "TS.Create.RequiredShort"}}: {{p.requiredLabel}})</span>
+        <span class="small"><b>{{localize "TS.Create.Augments"}}:</b> {{#each p.augments}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+      </label>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="grid2">
+      <label>{{localize "TS.Profession"}}<input type="text" name="professionName" value="{{s.professionName}}"></label>
+      <label>{{localize "TS.Create.RequiredSkill"}}<select name="requiredSkill"><option value="">—</option>{{tsOptions skillOptions s.requiredSkill}}</select></label>
+    </div>
+    {{/if}}
+
+    <h3>{{localize "TS.Create.ConceptAbility"}}</h3>
+    <p class="hint">{{localize "TS.Create.AbilityHint"}}</p>
+    {{#if abilities.length}}
+    <div class="row wrap">{{#each abilities as |a|}}<label class="check"><input type="radio" name="ability" value="{{a}}" {{#if (eq a ../s.ability)}}checked{{/if}}> {{a}}</label>{{/each}}</div>
+    {{else}}<input type="text" name="ability" value="{{s.ability}}">{{/if}}
+
+    <h3>{{localize "TS.Create.PPP"}}</h3>
+    <p class="hint">{{localize "TS.Create.PPPHint"}}</p>
+    <label>{{localize "TS.Pride.Label"}}<input type="text" name="pride" value="{{s.pride}}" list="ts-create-pride"></label>
+    <label>{{localize "TS.Problem"}}<input type="text" name="problem" value="{{s.problem}}" list="ts-create-problem"></label>
+    <label>{{localize "TS.Purpose"}}<input type="text" name="purpose" value="{{s.purpose}}" list="ts-create-purpose"></label>
+    <datalist id="ts-create-pride">{{#each suggest.pride}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <datalist id="ts-create-problem">{{#each suggest.problem}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <datalist id="ts-create-purpose">{{#each suggest.purpose}}<option value="{{this}}"></option>{{/each}}</datalist>
+
+    <h3>{{localize "TS.Create.Relationships"}}</h3>
+    <p class="hint">{{localize "TS.Create.RelHint"}}</p>
+    <datalist id="ts-create-rel">{{#each suggest.relationships}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <table class="rels">
+      <thead><tr><th>{{localize "TS.Create.OtherPC"}}</th><th>{{localize "TS.Create.Relationship"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each relationships as |r i|}}
+      <tr>
+        <td><input type="text" name="relationships.{{i}}.pc" value="{{r.pc}}"></td>
+        <td><input type="text" name="relationships.{{i}}.relationship" value="{{r.relationship}}" list="ts-create-rel"></td>
+        <td><select name="relationships.{{i}}.bond">{{tsOptions ../bondOptions r.bond}}</select></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+    {{/if}}
+
+    {{!-- ============ 9: attributes, Rep, Cred, Style, lifestyle ============ --}}
+    {{#if (eq step "attributes")}}
+    <h3>{{localize "TS.Create.Attributes"}} <span class="steps-left {{#if attrCheck.left}}warn{{/if}}">{{localize "TS.Create.StepsLeft" n=attrCheck.left}}</span></h3>
+    <p class="hint">{{attrHint}}</p>
+    <div class="attr-row">
+      {{#each attributes as |a|}}
+      <div class="attr {{#if a.isKey}}key{{/if}}">
+        <span class="label">{{a.label}}{{#if a.isKey}} <i class="fa-solid fa-key" title="{{localize "TS.Create.KeyAttribute"}}"></i>{{/if}}</span>
+        <span class="die">{{a.die}}</span>
+        <span class="ctl">
+          <button type="button" data-action="attr" data-key="{{a.key}}" data-delta="-1" {{#unless a.canDown}}disabled{{/unless}}><i class="fa-solid fa-minus"></i></button>
+          <button type="button" data-action="attr" data-key="{{a.key}}" data-delta="1" {{#unless a.canUp}}disabled{{/unless}}><i class="fa-solid fa-plus"></i></button>
+        </span>
+      </div>
+      {{/each}}
+    </div>
+    <div class="derived">
+      <span>{{localize "TS.Track.health"}} <b>{{derived.health}}</b></span>
+      <span>{{localize "TS.Track.resolve"}} <b>{{derived.resolve}}</b></span>
+      <span>{{localize "TS.Track.firewall"}} <b>{{derived.firewall}}</b></span>
+      <span>{{localize "TS.AL"}} <b>{{derived.augmentLimit}}</b></span>
+      <span>{{localize "TS.CC"}} <b>{{derived.carryCapacity}}</b></span>
+    </div>
+    <h3>{{localize "TS.Create.RepCredStyle"}}</h3>
+    <div class="derived">
+      <span>{{localize "TS.Rep.Label"}} <b>{{derived.rep}}</b> <span class="small">({{repBreakdown}})</span></span>
+      <span>{{localize "TS.Cred.Label"}} <b>{{credDie}}</b></span>
+      <span>{{localize "TS.Style.Label"}} <b>{{derived.style}}</b></span>
+      <span>{{localize "TS.CP"}} <b>{{derived.contactPool}}</b></span>
+    </div>
+    <h3>{{localize "TS.Lifestyle"}} <span class="steps-left {{#if lifeOver}}warn{{/if}}">{{localize "TS.Create.LifeCost" cost=life.cost rep=derived.rep}}</span></h3>
+    {{#if lifeTable}}
+    <div class="grid3">
+      <label>{{localize "TS.Lifestyle"}}<select name="lifestyle.lifestyle"><option value="">—</option>{{#each lifeTable.lifestyle as |o|}}<option value="{{o.name}}" {{#if (eq o.name ../s.lifestyle.lifestyle)}}selected{{/if}}>{{o.name}} (Rep {{o.rep}})</option>{{/each}}</select></label>
+      <label>{{localize "TS.DressCode"}}<select name="lifestyle.dressCode"><option value="">—</option>{{#each lifeTable.dressCode as |o|}}<option value="{{o.name}}" {{#if (eq o.name ../s.lifestyle.dressCode)}}selected{{/if}}>{{o.name}} (Rep +{{o.rep}})</option>{{/each}}</select></label>
+      <label>{{localize "TS.Accommodations"}}<select name="lifestyle.accommodations"><option value="">—</option>{{#each lifeTable.accommodations as |o|}}<option value="{{o.name}}" {{#if (eq o.name ../s.lifestyle.accommodations)}}selected{{/if}}>{{o.name}} (Rep +{{o.rep}})</option>{{/each}}</select></label>
+    </div>
+    <label class="check"><input type="checkbox" name="lifestyle.nor" {{#if s.lifestyle.nor}}checked{{/if}}> {{localize "TS.Create.OnNor" n=lifeTable.norSurcharge}}</label>
+    {{#if life.life}}<p class="hint">{{life.life.note}} {{life.dress.note}} {{life.home.note}}</p>{{/if}}
+    {{else}}
+    <div class="grid3">
+      <label>{{localize "TS.Lifestyle"}}<input type="text" name="lifestyle.lifestyle" value="{{s.lifestyle.lifestyle}}"></label>
+      <label>{{localize "TS.DressCode"}}<input type="text" name="lifestyle.dressCode" value="{{s.lifestyle.dressCode}}"></label>
+      <label>{{localize "TS.Accommodations"}}<input type="text" name="lifestyle.accommodations" value="{{s.lifestyle.accommodations}}"></label>
+    </div>
+    {{/if}}
+    {{/if}}
+
+    {{!-- ============ 10: skills and talents ============ --}}
+    {{#if (eq step "skills")}}
+    <h3>{{localize "TS.Create.Skills"}}</h3>
+    <p class="hint">{{localize "TS.Create.SkillHint" required=requiredLabel}}</p>
+    <div class="grid2">
+      <label>{{localize "TS.Create.SkillUp" n=1}}<select name="skillUps.0"><option value="">—</option>{{tsOptions skillOptions s.skillUps.[0]}}</select></label>
+      <label>{{localize "TS.Create.SkillUp" n=2}}<select name="skillUps.1"><option value="">—</option>{{tsOptions skillOptions s.skillUps.[1]}}</select></label>
+      {{#if isCitizen}}<label>{{localize "TS.Create.CitizenSkill"}}<select name="citizenSkill"><option value="">—</option>{{tsOptions techSkills s.citizenSkill}}</select></label>{{/if}}
+      {{#if isRinger}}<label>{{localize "TS.Create.CasteSkill"}}<select name="casteSkill"><option value="">—</option>{{tsOptions casteSkills s.casteSkill}}</select></label>{{/if}}
+      {{#if isFab}}<label>{{localize "TS.Create.FabSkill"}}<select name="fabDownSkill"><option value="">—</option>{{tsOptions fabSkills s.fabDownSkill}}</select></label>{{/if}}
+    </div>
+    {{#if crewSkill}}<p class="hint">{{localize "TS.Create.CrewSkill" skill=crewSkill}}</p>{{/if}}
+    <table class="skills">
+      <thead><tr><th>{{localize "TS.Create.Skill"}}</th><th>{{localize "TS.Create.AttributeCol"}}</th><th>{{localize "TS.Create.Base"}}</th><th>{{localize "TS.Create.Final"}}</th></tr></thead>
+      <tbody>
+      {{#each skillRows as |k|}}
+      <tr class="{{#if k.changed}}changed{{/if}} {{#if k.suggested}}suggested{{/if}}">
+        <td>{{k.label}}{{#if k.required}} <i class="fa-solid fa-star" title="{{localize "TS.Create.RequiredSkill"}}"></i>{{/if}}{{#if k.suggested}} <i class="fa-regular fa-thumbs-up" title="{{localize "TS.Create.Suggested"}}"></i>{{/if}}</td>
+        <td>{{k.attribute}}</td><td>{{k.base}}</td><td><b>{{k.final}}</b></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    <h3>{{localize "TS.Create.Talents"}}</h3>
+    <ul class="plain">
+      {{#each talents as |t|}}<li><b>{{t.kind}}:</b> {{t.name}}{{#if t.extra}} ({{t.extra}}){{/if}}</li>{{/each}}
+    </ul>
+    {{#if isNeo}}
+    <label>{{localize "TS.Create.NeoTalent"}}
+      {{#if generalTalents.length}}<select name="generalTalent"><option value="">—</option>{{tsOptions generalTalents s.generalTalent "uuid" "name"}}</select>
+      {{else}}<span class="hint">{{localize "TS.Create.NoItems"}}</span>{{/if}}
+    </label>
+    {{/if}}
+    {{/if}}
+
+    {{!-- ============ 11: augments ============ --}}
+    {{#if (eq step "augments")}}
+    <h3>{{localize "TS.Create.Augments"}}</h3>
+    <p class="hint">{{localize "TS.Create.AugmentHint" al=augmentLimit}}</p>
+    {{#if hasItems}}
+    <div class="row wrap">{{#each packages as |p|}}<label class="check"><input type="radio" name="augmentPackage" value="{{p.key}}" {{#if p.selected}}checked{{/if}}> {{p.label}}</label>{{/each}}</div>
+    <div class="grid2">
+      {{#each packageSlots as |slot|}}
+      <label>{{localize "TS.Augment.Label"}} {{tsInc slot.i}}<select name="augmentPicks.{{slot.i}}"><option value="">—</option>{{tsOptions ../packageList slot.value "uuid" "name"}}</select></label>
+      {{/each}}
+      {{#if isFab}}<label>{{localize "TS.Create.FabAugment"}}<select name="fabAugment"><option value="">—</option>{{tsOptions fabList s.fabAugment "uuid" "name"}}</select></label>{{/if}}
+      {{#if crewAugment}}<label>{{localize "TS.Create.CrewAugment"}}<select name="crewAugment"><option value="">—</option>{{tsOptions crewList s.crewAugment "uuid" "name"}}</select></label>{{/if}}
+    </div>
+    {{#if suggested.length}}<p class="hint"><b>{{localize "TS.Create.Suggested"}}:</b> {{#each suggested}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+    {{else}}<p class="hint">{{localize "TS.Create.NoItems"}}</p>{{/if}}
+    <ul class="plain">
+      <li><i class="fa-solid fa-check"></i> {{localize "TS.Create.DatalinkAuto"}}</li>
+      {{#if casteAugment}}<li><i class="fa-solid fa-check"></i> {{localize "TS.Create.CasteAugment" augment=casteAugment}}</li>{{/if}}
+    </ul>
+    {{/if}}
+
+    {{!-- ============ 12: gear and apps ============ --}}
+    {{#if (eq step "gear")}}
+    <h3>{{localize "TS.Create.Gear"}}</h3>
+    {{#if gearRows.length}}
+    <p class="hint">{{localize "TS.Create.GearHint"}}</p>
+    {{#each gearRows as |row|}}
+    <div class="gear-row">
+      <span class="n">{{tsInc row.r}}</span>
+      <div class="opts">
+        {{#if row.single}}<span>{{#each row.options as |o|}}{{o.label}}{{/each}}</span><input type="hidden" name="gear.{{row.r}}.option" value="0">
+        {{else}}{{#each row.options as |o|}}<label class="check"><input type="radio" name="gear.{{row.r}}.option" value="{{o.oi}}" {{#if o.checked}}checked{{/if}}> {{o.label}}</label>{{/each}}{{/if}}
+        <div class="grants">
+          {{#each row.grants as |g|}}
+          {{#if (eq g.kind "item")}}<span class="tag {{#unless g.found}}missing{{/unless}}">{{g.label}}{{#if g.quantity}} ({{g.quantity}}){{/if}}</span>{{/if}}
+          {{#if (eq g.kind "note")}}<span class="tag note">{{g.label}}</span>{{/if}}
+          {{#if (eq g.kind "all")}}<span class="tag">{{g.label}}</span>{{/if}}
+          {{#if (eq g.kind "pick")}}{{#each g.slots as |slot|}}<select name="{{slot.name}}"><option value="">{{localize "TS.Create.Choose"}}</option>{{tsOptions g.list slot.value "uuid" "name"}}</select>{{/each}}{{#if g.quantity}} <span class="small">({{g.quantity}})</span>{{/if}}{{/if}}
+          {{/each}}
+        </div>
+      </div>
+    </div>
+    {{/each}}
+    {{else}}<p class="hint">{{localize "TS.Create.NoGearData"}}</p>{{/if}}
+    {{#if crewGrants.length}}
+    <h3>{{localize "TS.Create.CrewGear"}}: {{crew.name}}</h3>
+    <div class="grants">
+      {{#each crewGrants as |g|}}
+      {{#if (eq g.kind "item")}}<span class="tag">{{g.label}}</span>{{/if}}
+      {{#if (eq g.kind "note")}}<span class="tag note">{{g.label}}</span>{{/if}}
+      {{#if (eq g.kind "pick")}}{{#each g.slots as |slot|}}<select name="{{slot.name}}"><option value="">{{localize "TS.Create.Choose"}}</option>{{tsOptions g.list slot.value "uuid" "name"}}</select>{{/each}}{{/if}}
+      {{/each}}
+    </div>
+    {{/if}}
+    {{/if}}
+
+    {{!-- ============ 13: contacts ============ --}}
+    {{#if (eq step "contacts")}}
+    <h3>{{localize "TS.Contact.Plural"}} <span class="steps-left {{#if (gt contactCheck.spent contactCheck.pool)}}warn{{/if}}">{{localize "TS.Create.CPLeft" left=contactCheck.left pool=contactCheck.pool}}</span></h3>
+    <p class="hint">{{localize "TS.Create.ContactHint"}}</p>
+    <table class="contacts">
+      <thead><tr><th>{{localize "TS.Name"}}</th><th>{{localize "TS.Contact.Role"}}</th><th>{{localize "TS.Contact.Rank"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each contacts as |c|}}
+      <tr>
+        <td><input type="text" name="contacts.{{c.i}}.name" value="{{c.name}}"></td>
+        <td><input type="text" name="contacts.{{c.i}}.role" value="{{c.role}}"></td>
+        <td><input type="number" name="contacts.{{c.i}}.rank" value="{{c.rank}}" min="1" max="3"></td>
+        <td><a data-action="removeContact" data-index="{{c.i}}"><i class="fa-solid fa-trash"></i></a></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    <button type="button" data-action="addContact"><i class="fa-solid fa-plus"></i> {{localize "TS.Create.AddContact"}}</button>
+    {{/if}}
+
+    {{!-- ============ review ============ --}}
+    {{#if (eq step "review")}}
+    <h3>{{s.name}}{{#if s.handle}} “{{s.handle}}”{{/if}}</h3>
+    <p>{{#if s.humanity}}{{localize (concat "TS.Humanity." s.humanity)}}{{/if}} · {{#if s.status}}{{localize (concat "TS.Status." s.status)}}{{/if}} · {{#if s.concept}}{{localize (concat "TS.Concept." s.concept)}}{{/if}} {{s.professionName}}</p>
+    <div class="derived">{{#each review.attributes as |a|}}<span>{{a.label}} <b>{{a.die}}</b></span>{{/each}}</div>
+    <div class="derived">
+      <span>{{localize "TS.Track.health"}} <b>{{derived.health}}</b></span>
+      <span>{{localize "TS.Track.resolve"}} <b>{{derived.resolve}}</b></span>
+      <span>{{localize "TS.Track.firewall"}} <b>{{derived.firewall}}</b></span>
+      <span>{{localize "TS.Rep.Label"}} <b>{{derived.rep}}</b></span>
+      <span>{{localize "TS.Style.Label"}} <b>{{derived.style}}</b></span>
+    </div>
+    <p><b>{{localize "TS.Create.Skills"}}:</b> {{review.skills}}</p>
+    <p><b>{{localize "TS.Create.Items"}}:</b> {{#each review.items}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{#if notes.length}}<ul class="plain">{{#each notes}}<li><i class="fa-solid fa-note-sticky"></i> {{this}}</li>{{/each}}</ul>{{/if}}
+    {{#if allErrors.length}}
+    <h3>{{localize "TS.Create.StillToDo"}}</h3>
+    <ul class="errors">{{#each allErrors as |e|}}<li><a data-action="goto" data-step="{{e.stepIndex}}">{{e.step}}</a>: {{e.text}}</li>{{/each}}</ul>
+    {{/if}}
+    {{/if}}
+  </section>
+
+  <footer class="ts-create-footer">
+    <div class="errs">{{#each errors}}<span><i class="fa-solid fa-triangle-exclamation"></i> {{this}}</span>{{/each}}</div>
+    <div class="buttons">
+      {{#unless isFirst}}<button type="button" data-action="prev"><i class="fa-solid fa-arrow-left"></i> {{localize "TS.Create.Back"}}</button>{{/unless}}
+      {{#if isLast}}<button type="button" class="primary" data-action="finish"><i class="fa-solid fa-user-check"></i> {{#if actor}}{{localize "TS.Create.Apply"}}{{else}}{{localize "TS.Create.Finish"}}{{/if}}</button>
+      {{else}}<button type="button" class="primary" data-action="next">{{localize "TS.Create.Next"}} <i class="fa-solid fa-arrow-right"></i></button>{{/if}}
+    </div>
+  </footer>
+</div>

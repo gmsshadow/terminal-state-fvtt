@@ -28,7 +28,7 @@ export function registerHandlebarsHelpers() {
 export const TEMPLATE_PATHS = [
   "actor/tabs", "actor/character-header", "actor/stats", "actor/kit", "actor/network", "actor/background",
   "actor/npc-sheet", "actor/vehicle-sheet", "actor/parts/attributes", "actor/parts/tracks", "actor/parts/weapons",
-  "item/header", "item/body", "apps/roll-dialog", "apps/edge", "chat/card"
+  "item/header", "item/body", "apps/roll-dialog", "apps/edge", "apps/character-creator", "chat/card"
 ];
 
 export async function preloadTemplates() {

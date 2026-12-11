@@ -19,6 +19,8 @@ import * as rolls from "./dice/rolls.mjs";
 import * as math from "./dice/math.mjs";
 import { RollDialog } from "./apps/roll-dialog.mjs";
 import { EdgeTracker } from "./apps/edge-tracker.mjs";
+import { CharacterCreator, openCharacterCreator, loadCreationData } from "./apps/character-creator.mjs";
+import * as chargen from "./helpers/chargen.mjs";
 
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initialising Terminal State`);
@@ -57,8 +59,11 @@ Hooks.once("init", () => {
     rolls,
     math,
     edge: { get: getEdge, set: setEdge, add: addEdge },
-    apps: { RollDialog, EdgeTracker },
+    apps: { RollDialog, EdgeTracker, CharacterCreator },
+    chargen: { ...chargen, loadCreationData },
     openEdge: () => new EdgeTracker().render(true),
+    /** Open the guided character creator (optionally for an existing character). */
+    createCharacter: (actor = null) => openCharacterCreator(actor),
     /** Macro helper: roll a skill for the selected token's actor. */
     rollSkill: (skillKey, actor = null) => {
       actor ??= canvas?.tokens?.controlled[0]?.actor ?? game.user.character;
@@ -78,13 +83,19 @@ Hooks.on("renderActorDirectory", (app, html) => {
   const root = html instanceof HTMLElement ? html : html[0];
   const footer = root?.querySelector(".directory-footer") ?? root?.querySelector(".header-actions");
   if (!footer || footer.querySelector("[data-ts-edge]")) return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.dataset.tsEdge = "1";
-  button.innerHTML = `<i class="fa-solid fa-bolt"></i> ${game.i18n.localize("TS.Edge.Title")}`;
-  button.addEventListener("click", ev => {
-    ev.preventDefault();
-    game.terminalState.openEdge();
-  });
-  footer.append(button);
+  const makeButton = (key, icon, label, onClick) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset[key] = "1";
+    button.innerHTML = `<i class="${icon}"></i> ${game.i18n.localize(label)}`;
+    button.addEventListener("click", ev => {
+      ev.preventDefault();
+      onClick();
+    });
+    return button;
+  };
+  if (game.user.can("ACTOR_CREATE")) {
+    footer.append(makeButton("tsCreate", "fa-solid fa-user-plus", "TS.Create.Open", () => openCharacterCreator()));
+  }
+  footer.append(makeButton("tsEdge", "fa-solid fa-bolt", "TS.Edge.Title", () => game.terminalState.openEdge()));
 });
