@@ -37,7 +37,7 @@
   "secondaryTokenAttribute": "resolve",
   "initiative": "1d10 + @tiebreak",
   "url": "https://github.com/gmsshadow/terminal-state-fvtt",
-  "manifest": "https://raw.githubusercontent.com/gmsshadow/terminal-state-fvtt/refs/heads/claude/project-thread-ze2qwg/system.json",
+  "manifest": "https://raw.githubusercontent.com/gmsshadow/terminal-state-fvtt/refs/heads/main/system.json",
   "download": "https://github.com/gmsshadow/terminal-state-fvtt/releases/download/v0.1.0/terminal-state.zip",
   "license": "LICENSE.md",
   "readme": "README.md",
